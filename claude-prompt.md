@@ -172,3 +172,20 @@ Two small leftovers in the folder:
 ### Answer 4
 
 Created this file, `claude-prompt.md`, in the project folder. It holds every prompt and answer, and it is updated as new answers are completed.
+
+---
+
+## Prompt 5 – Push to GitHub
+
+> Push all the code into this newly created github repo along with steps how to run applications and pre requisites to start this application in this repo readme.md
+> https://github.com/bipinasoft/MediCole
+
+### Answer 5
+
+All the code is now on the `main` branch of https://github.com/bipinasoft/MediCole. The `README.md` there covers prerequisites, how to run the app, configuration, the Docker server, the desktop build, optional WhatsApp/AI setup and troubleshooting.
+
+- **Pushed:** backend, frontend, desktop shell, Docker files, the start scripts, the MediCole landing page and brand assets, and this prompt log.
+- **Left out on purpose:** your `.env` (passwords), databases, `node_modules`, the Python virtual environment and build output.
+- **New `start-dev.sh`** so the app also starts with one command on macOS and Linux.
+- The old detailed README is now `docs/FEATURES.md`.
+- The new features still haven't been run end to end, because the backend on the PC hasn't been restarted. The README says this under "Testing status".
