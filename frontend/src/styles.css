@@ -1,0 +1,215 @@
+/* RN Medical Store – simple, high-contrast UI for busy pharmacy counters */
+:root {
+  --green: #128a5a; --green-d: #0d6b46; --green-l: #e6f5ee;
+  --red: #c62828; --red-l: #fdecea; --orange: #e65100; --orange-l: #fff3e0;
+  --yellow: #b58100; --yellow-l: #fff8d6; --blue: #1565c0; --blue-l: #e8f0fe;
+  --purple: #6a1b9a; --gray: #5f6b76; --gray-l: #f1f3f5; --line: #dde2e7;
+  --bg: #f5f7f9; --text: #1d2730; --radius: 10px;
+}
+* { box-sizing: border-box }
+html, body, #root { height: 100% }
+body { margin: 0; font-family: 'Segoe UI', 'Noto Sans', Roboto, Arial, sans-serif; font-size: 15px; color: var(--text); background: var(--bg) }
+h2 { margin: 0 0 12px; font-size: 22px } h3 { margin: 0 0 10px; font-size: 18px } h4 { margin: 16px 0 8px; color: var(--green-d) }
+input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid #c4ccd4; border-radius: 8px; background: #fff; min-width: 0 }
+input:focus, select:focus { outline: 2px solid var(--green); border-color: var(--green) }
+table input, table select { padding: 5px 6px }
+.muted { color: var(--gray) } .small { font-size: 12.5px } .center { text-align: center } .r { text-align: right } .nowrap { white-space: nowrap }
+.red-t { color: var(--red) } .green-t { color: var(--green) }
+.w60 { width: 64px } .w80 { width: 84px } .w100 { width: 110px }
+code.key { background: var(--gray-l); padding: 4px 6px; border-radius: 6px; word-break: break-all }
+
+/* buttons */
+.btn { font: inherit; border: 1px solid #c4ccd4; background: #fff; color: var(--text); padding: 8px 14px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; justify-content: center }
+.btn:hover { background: var(--gray-l) } .btn:disabled { opacity: .55; cursor: not-allowed }
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff } .btn.primary:hover { background: var(--green-d) }
+.btn.danger { background: var(--red); border-color: var(--red); color: #fff }
+.btn.ghost { background: transparent; border-color: transparent } .btn.ghost:hover { background: var(--gray-l) }
+.btn.small { padding: 4px 10px; font-size: 13px } .btn.big { padding: 12px 18px; font-size: 17px; font-weight: 600 }
+.btn.block { width: 100%; justify-content: flex-start } .btn small { opacity: .75; font-size: 11px }
+kbd { font-size: 10px; background: rgba(255,255,255,.15); border-radius: 4px; padding: 1px 5px; margin-left: auto }
+
+/* layout */
+.app { display: flex; height: 100vh }
+.side { width: 230px; background: #13372a; color: #dfeee7; display: flex; flex-direction: column; flex-shrink: 0 }
+.app.small .side { width: 64px }
+.brand { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-weight: 700; font-size: 18px; cursor: pointer }
+.logo { background: var(--green); color: #fff; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 20px }
+.logo.big { width: 64px; height: 64px; font-size: 40px; border-radius: 16px }
+.side nav { display: flex; flex-direction: column; padding: 6px; gap: 2px; overflow-y: auto }
+.side nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: inherit; text-decoration: none; font-size: 15px }
+.side nav a:hover { background: rgba(255,255,255,.08) } .side nav a.active { background: var(--green); color: #fff }
+.ico { font-size: 19px; width: 24px; text-align: center }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0 }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px; background: #fff; border-bottom: 1px solid var(--line); gap: 12px }
+.shopname { display: flex; align-items: center; gap: 12px } .shopname b { font-size: 18px } .shopname small { color: var(--gray); margin-left: 4px }
+.topright { display: flex; align-items: center; gap: 12px } .who small { color: var(--gray) }
+.content { flex: 1; overflow: auto; padding: 18px }
+.app.pos-full .side { display: none } .app.pos-full .top { padding: 4px 12px }
+
+.sync { border: 0; padding: 5px 10px; border-radius: 20px; font: inherit; font-size: 13px; cursor: pointer }
+.sync.ok { background: var(--green-l); color: var(--green-d) } .sync.pending { background: var(--yellow-l); color: var(--yellow) } .sync.off { background: var(--red-l); color: var(--red) }
+
+/* cards & grids */
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px }
+.card.tight { padding: 12px; margin-bottom: 10px }
+.card.border-red { border-left: 5px solid var(--red) } .card.border-orange { border-left: 5px solid var(--orange) } .card.border-yellow { border-left: 5px solid var(--yellow) }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px }
+.head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px }
+.head-row h2, .head-row h3 { margin: 0 }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center } .filters input:first-child { flex: 1; min-width: 240px }
+.inline { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap } .inline select { flex: 1 }
+.row-gap { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 10px 0 }
+.bar-end { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 12px }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px } .field > span { font-size: 13px; color: var(--gray); font-weight: 600 }
+.field small { color: var(--gray); font-size: 12px } .req { color: var(--red) }
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer } .check input { width: 18px; height: 18px }
+.check.big { font-size: 16px; font-weight: 600; margin-top: 10px }
+.empty { text-align: center; color: var(--gray); padding: 30px } .empty.big { padding: 60px 20px; font-size: 17px }
+.info { background: var(--blue-l); color: #0d3c7a; padding: 10px 12px; border-radius: 8px; margin: 8px 0; font-size: 14px }
+.alert { background: var(--red-l); color: var(--red); padding: 10px; border-radius: 8px; margin: 8px 0 }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; background: var(--gray-l); padding: 4px; border-radius: 10px }
+.tabs button { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font: inherit; cursor: pointer }
+.tabs button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600 }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse } .tbl th { text-align: left; font-size: 13px; color: var(--gray); font-weight: 600; padding: 8px; border-bottom: 2px solid var(--line); background: #fafbfc; position: sticky; top: 0 }
+.tbl td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle } .tbl tr:hover td { background: #fafcfb }
+.tbl.compact td, .tbl.compact th { padding: 5px 8px; font-size: 14px }
+.row-orange td { background: var(--orange-l) !important } .row-red td { background: var(--red-l) !important }
+
+/* badges */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap }
+.badge.gray { background: var(--gray-l); color: var(--gray) } .badge.green { background: var(--green-l); color: var(--green-d) }
+.badge.red { background: var(--red-l); color: var(--red) } .badge.orange { background: var(--orange-l); color: var(--orange) }
+.badge.yellow { background: var(--yellow-l); color: var(--yellow) } .badge.blue { background: var(--blue-l); color: var(--blue) }
+.badge.purple { background: #f3e5f5; color: var(--purple) }
+
+/* dashboard */
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px }
+.quick-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px; border-radius: 14px; text-decoration: none; color: #fff; font-size: 30px }
+.quick-btn b { font-size: 18px } .quick-btn small { font-size: 12px; opacity: .8 }
+.quick-btn.green { background: var(--green) } .quick-btn.blue { background: var(--blue) } .quick-btn.gray { background: #455a64 } .quick-btn.orange { background: var(--orange) }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit }
+.stat small { color: var(--gray); font-weight: 600 } .stat b { font-size: 26px } .stat span { color: var(--gray); font-size: 13px }
+.stat.red { border-left: 5px solid var(--red) } .stat.red b { color: var(--red) }
+.stat.orange { border-left: 5px solid var(--orange) } .stat.orange b { color: var(--orange) }
+.stat.yellow { border-left: 5px solid var(--yellow) } .stat.yellow b { color: var(--yellow) }
+.stat.blue { border-left: 5px solid var(--blue) } .stat.blue b { color: var(--blue) }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 160px; padding-top: 10px }
+.bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100% }
+.bar div { width: 100%; background: var(--green); border-radius: 6px 6px 0 0; min-height: 2px } .bar small { margin-top: 4px; color: var(--gray) }
+
+/* billing */
+.billing { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; height: calc(100vh - 100px) }
+.bill-left { display: flex; flex-direction: column; min-height: 0 }
+.bill-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px }
+.cart { flex: 1; overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius) }
+.cart-tbl select { max-width: 260px } .qty-cell { white-space: nowrap } .qty-cell input { width: 64px; margin-right: 4px }
+.bill-right { overflow: auto }
+.totals .row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0 }
+.totals .net { font-size: 26px; border-top: 2px solid var(--line); margin-top: 6px; padding-top: 8px } .totals .net b { color: var(--green-d) }
+.paymodes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px }
+.save-btns { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin: 10px 0 6px }
+.change { font-size: 20px; font-weight: 700; color: var(--green-d); margin: 4px 0 }
+.rx-box { border: 2px dashed var(--red); background: var(--red-l); padding: 10px; border-radius: 8px; cursor: pointer; margin-top: 4px }
+.rx-box.ok { border-color: var(--green); background: var(--green-l) }
+.rx-upload { display: flex; gap: 12px; align-items: center; margin: 12px 0; flex-wrap: wrap }
+.billing.pos { font-size: 17px } .billing.pos .tbl td { padding: 10px 8px } .billing.pos .totals .net { font-size: 34px }
+.app.pos-full .billing { height: calc(100vh - 70px) }
+
+.scanbox { position: relative; flex: 1 }
+.scanbox input { width: 100%; font-size: 18px; padding: 12px 12px 12px 42px; border: 2px solid var(--green); border-radius: 10px }
+.scan-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 18px }
+.suggest { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.15); z-index: 50; max-height: 420px; overflow: auto; margin-top: 4px }
+.sg { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--gray-l) } .sg.hi { background: var(--green-l) }
+
+/* reports */
+.reports { display: flex; gap: 14px; align-items: flex-start } .side-list { width: 230px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0 } .grow { flex: 1; min-width: 0; overflow-x: auto }
+
+/* modal & toast */
+.modal-back { position: fixed; inset: 0; background: rgba(15, 30, 25, .45); display: flex; align-items: flex-start; justify-content: center; padding: 5vh 12px; z-index: 100; overflow: auto }
+.modal { background: #fff; border-radius: 14px; width: 560px; max-width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.3) } .modal.wide { width: 980px }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line) } .modal-head h3 { margin: 0 }
+.modal-body { padding: 16px; max-height: 72vh; overflow: auto } .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line) }
+.toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 200 }
+.toast { padding: 12px 16px; border-radius: 10px; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.2); max-width: 420px; font-size: 15px }
+.toast.ok { background: var(--green) } .toast.error { background: var(--red) } .toast.warn { background: var(--orange) }
+
+/* login */
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 60px; background: linear-gradient(135deg, #13372a, #128a5a); padding: 20px; flex-wrap: wrap }
+.login-hero { color: #fff; text-align: center } .login-hero h1 { font-size: 36px; margin: 14px 0 4px } .login-hero .logo { margin: 0 auto }
+.shop-chip { background: rgba(255,255,255,.15); padding: 6px 14px; border-radius: 20px; display: inline-block }
+.login-card { background: #fff; padding: 28px; border-radius: 16px; width: 420px; max-width: 100%; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 20px 60px rgba(0,0,0,.25) }
+.login-card input { font-size: 17px; padding: 10px 12px } .login-card .btn.big { margin-top: 10px }
+
+@media (max-width: 1100px) {
+  .billing { grid-template-columns: 1fr; height: auto } .grid3, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .quick { grid-template-columns: repeat(2, 1fr) } .reports { flex-direction: column } .side-list { width: 100%; flex-direction: row; flex-wrap: wrap }
+}
+@media (max-width: 700px) {
+  .side { width: 64px } .side .lbl, .side kbd, .brand span:last-child { display: none } .grid2, .grid3, .grid4 { grid-template-columns: 1fr }
+  .who { display: none } .content { padding: 10px }
+}
+
+/* ---------- v2 additions ---------- */
+.row-yellow td { background: var(--yellow-l) !important }
+.orange-t { color: var(--orange) }
+.w40 { width: 52px } .w200 { width: 220px }
+.link { background: none; border: 0; color: var(--blue); cursor: pointer; padding: 2px 0; font: inherit }
+.link:hover { text-decoration: underline }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px }
+.chip { border: 1px solid #c4ccd4; background: #fff; border-radius: 20px; padding: 4px 12px; cursor: pointer; font: inherit; font-size: 14px }
+.chip.on { background: var(--green); color: #fff; border-color: var(--green) }
+.btn.wa { background: #25d366; border-color: #25d366; color: #fff } .btn.wa:hover { background: #1da851 }
+.wa-t { color: #128c4b !important }
+.btn.disabled { opacity: .6; pointer-events: none }
+.loyalty-box { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 8px; margin: 6px 0 }
+.last-bill { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px }
+.party-block { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 14px }
+.party-block.border-red { border-left: 5px solid var(--red) } .party-block.border-orange { border-left: 5px solid var(--orange) } .party-block.border-yellow { border-left: 5px solid var(--yellow) }
+.perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 }
+.perm-grid > div { display: flex; flex-direction: column; gap: 6px; background: var(--gray-l); padding: 10px; border-radius: 8px }
+.tbl-wrap { overflow-x: auto }
+.stat.green { border-left: 5px solid var(--green) } .stat.green b { color: var(--green-d) }
+.cam { width: 100%; max-height: 60vh; background: #000; border-radius: 8px }
+.cam-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: var(--green-l); border-radius: 8px; font-size: 20px; padding: 4px 8px; cursor: pointer }
+.hamburger { display: none; font-size: 22px; padding: 4px 10px }
+.shop-switch { font-weight: 600; max-width: 260px }
+.side-back { display: none }
+.public { min-height: 100vh; background: linear-gradient(135deg, #13372a, #128a5a); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px 12px }
+.public .login-card { margin-top: 20px }
+.bill-public { background: #f5f7f9 }
+.bill-frame { width: 100%; max-width: 900px; height: 85vh; border: 1px solid var(--line); background: #fff; border-radius: 8px }
+
+@media (max-width: 900px) {
+  .hamburger { display: inline-flex }
+  .side { position: fixed; left: -260px; top: 0; bottom: 0; width: 240px !important; z-index: 90; transition: left .2s }
+  .app.menu-open .side { left: 0 }
+  .app.menu-open .side .lbl, .app.menu-open .side kbd { display: inline }
+  .side-back { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 80 }
+  .hide-mobile { display: none !important }
+  .top { padding: 6px 8px } .topright { gap: 6px } .who { display: none }
+  .shopname small { display: none }
+  .content { padding: 8px }
+  .billing { grid-template-columns: 1fr; height: auto }
+  .cart { max-height: none }
+  /* cart as cards on phones */
+  .cart-tbl thead { display: none }
+  .cart-tbl tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; padding: 10px; border-bottom: 1px solid var(--line) }
+  .cart-tbl td { border: 0; padding: 2px 0 }
+  .cart-tbl td[data-l="#"] { display: none }
+  .cart-tbl td[data-l="Medicine"] { grid-column: 1 / -1 }
+  .cart-tbl td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; color: var(--gray) }
+  .cart-tbl td[data-l="Medicine"]::before { display: none }
+  .cart-tbl select { max-width: 100% }
+  .modal { width: 100% } .modal-body { max-height: 78vh }
+  .tbl { font-size: 14px }
+  .filters input:first-child { min-width: 0 }
+  .stats { grid-template-columns: repeat(2, 1fr) }
+  .quick { grid-template-columns: repeat(2, 1fr) }
+  .quick-btn { padding: 12px; font-size: 24px }
+}
+@media print { .no-print { display: none } }

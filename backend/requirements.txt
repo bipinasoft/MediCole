@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+SQLAlchemy>=2.0
+pydantic>=2.6
+PyJWT>=2.8
+python-multipart>=0.0.9
+openpyxl>=3.1          # Excel import/export (GST returns, bills)
+pypdf>=4.0             # read distributor PDF bills
+pdfplumber>=0.11       # read tables in PDF bills
+psycopg2-binary>=2.9   # only needed for PostgreSQL (web/server mode)

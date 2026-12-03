@@ -1,0 +1,151 @@
+/* ==========================================================
+   MediCole brand tokens & shared components
+   by Coledra Solutions Pvt. Ltd.
+   ========================================================== */
+
+@font-face { font-family: "Fira Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/FiraSans-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Fira Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/FiraSans-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Fira Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/FiraSans-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Fira Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/FiraSans-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Fira Sans"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/FiraSans-ExtraBold.ttf") format("truetype"); }
+
+:root {
+  /* Core palette */
+  --mc-green: #0F7A54;        /* Counter Green: primary brand, buttons, links */
+  --mc-green-hover: #0C6646;
+  --mc-deep: #0B3B32;         /* Deep Green: dark surfaces, footer */
+  --mc-mint: #DDF3E8;         /* Mint: tints, selected rows, OK status */
+  --mc-mint-soft: #EEF8F2;
+  --mc-marigold: #F2A20C;     /* Marigold: "sell first", highlights */
+  --mc-red: #D13C2F;          /* Expiry Red: expired, errors, blocks */
+  --mc-paper: #F4F8F5;        /* Paper: page background */
+  --mc-white: #FFFFFF;
+  --mc-ink: #13201C;          /* Ink: body text */
+  --mc-slate: #55655F;        /* Slate: secondary text */
+  --mc-line: #D5E0DA;         /* Line: borders, dividers */
+  --mc-leaf: #7FD8AE;         /* Leaf: green text on Deep Green */
+
+  /* Status tints (text on tint, all ≥ 4.5:1) */
+  --mc-expired-bg: #FDE8E5;  --mc-expired-fg: #A3271D;
+  --mc-sellfirst-bg: #FFF4DC; --mc-sellfirst-fg: #8A5A00;
+  --mc-soon-bg: #FFF9E8;     --mc-soon-fg: #6E5A12;
+  --mc-ok-bg: #DDF3E8;       --mc-ok-fg: #0B5E40;
+
+  /* Type */
+  --mc-font: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mc-font-hindi: "Mukta", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  --mc-font-receipt: "Fira Mono", "Consolas", ui-monospace, monospace;
+
+  /* Type scale (1.25 major third, 18px body) */
+  --mc-t-xs: 0.8125rem;   /* 13 */
+  --mc-t-sm: 0.9375rem;   /* 15 */
+  --mc-t-base: 1.125rem;  /* 18 */
+  --mc-t-lg: 1.375rem;    /* 22 */
+  --mc-t-xl: 1.75rem;     /* 28 */
+  --mc-t-2xl: 2.25rem;    /* 36 */
+  --mc-t-3xl: clamp(2.5rem, 5vw, 3.5rem);
+  --mc-t-hero: clamp(2.6rem, 6vw, 4.5rem);
+
+  /* Space (8px grid) */
+  --mc-s1: 4px; --mc-s2: 8px; --mc-s3: 12px; --mc-s4: 16px; --mc-s5: 24px;
+  --mc-s6: 32px; --mc-s7: 48px; --mc-s8: 64px; --mc-s9: 96px;
+
+  /* Radius: small parts are tighter, big surfaces softer */
+  --mc-r-tag: 999px;
+  --mc-r-control: 10px;
+  --mc-r-panel: 18px;
+
+  --mc-max: 1180px;
+  --mc-focus: 0 0 0 3px var(--mc-paper), 0 0 0 6px var(--mc-green);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font-family: var(--mc-font);
+  font-size: var(--mc-t-base);
+  line-height: 1.55;
+  color: var(--mc-ink);
+  background: var(--mc-paper);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--mc-green); text-underline-offset: 3px; }
+a:hover { color: var(--mc-green-hover); }
+:focus-visible { outline: none; box-shadow: var(--mc-focus); border-radius: 6px; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.1; letter-spacing: -0.015em; font-weight: 800; }
+p { margin: 0; }
+.mc-hindi { font-family: var(--mc-font-hindi); }
+.mc-wrap { width: min(100% - 40px, var(--mc-max)); margin-inline: auto; }
+.mc-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Buttons ---------- */
+.mc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px;
+  font: 600 var(--mc-t-base)/1 var(--mc-font);
+  border-radius: var(--mc-r-control);
+  border: 2px solid transparent;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.mc-btn--primary { background: var(--mc-green); color: var(--mc-white); }
+.mc-btn--primary:hover { background: var(--mc-green-hover); color: var(--mc-white); }
+.mc-btn--secondary { background: transparent; color: var(--mc-ink); border-color: var(--mc-ink); }
+.mc-btn--secondary:hover { background: var(--mc-ink); color: var(--mc-white); }
+.mc-btn--on-dark { background: var(--mc-marigold); color: var(--mc-ink); }
+.mc-btn--on-dark:hover { background: #FFB733; color: var(--mc-ink); }
+.mc-btn--small { min-height: 42px; padding: 0 18px; font-size: var(--mc-t-sm); }
+
+/* ---------- Status tags (expiry) ---------- */
+.mc-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 11px; border-radius: var(--mc-r-tag);
+  font-size: var(--mc-t-xs); font-weight: 600; line-height: 1.4; white-space: nowrap;
+}
+.mc-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.mc-tag--expired { background: var(--mc-expired-bg); color: var(--mc-expired-fg); }
+.mc-tag--sellfirst { background: var(--mc-sellfirst-bg); color: var(--mc-sellfirst-fg); }
+.mc-tag--soon { background: var(--mc-soon-bg); color: var(--mc-soon-fg); box-shadow: inset 0 0 0 1px #EBD9A0; }
+.mc-tag--ok { background: var(--mc-ok-bg); color: var(--mc-ok-fg); }
+
+/* ---------- Schedule badges (drug schedule) ---------- */
+.mc-sch {
+  display: inline-grid; place-items: center;
+  min-width: 34px; height: 26px; padding: 0 7px;
+  border-radius: 6px; font-size: var(--mc-t-xs); font-weight: 700; letter-spacing: .02em;
+  border: 1.5px solid currentColor;
+}
+.mc-sch--otc { color: var(--mc-slate); }
+.mc-sch--h { color: var(--mc-green); }
+.mc-sch--h1 { color: #0B5E40; background: var(--mc-mint); }
+.mc-sch--x { color: var(--mc-white); background: var(--mc-red); border-color: var(--mc-red); }
+
+/* ---------- Keycap ---------- */
+.mc-key {
+  display: inline-grid; place-items: center;
+  min-width: 46px; height: 42px; padding: 0 10px;
+  font: 700 var(--mc-t-sm)/1 var(--mc-font);
+  color: var(--mc-ink); background: var(--mc-white);
+  border: 1px solid var(--mc-line); border-bottom-width: 4px;
+  border-radius: 8px;
+}
+
+/* ---------- Form fields ---------- */
+.mc-field { display: grid; gap: 6px; align-content: start; }
+.mc-field label { font-size: var(--mc-t-sm); font-weight: 600; }
+.mc-input {
+  width: 100%; min-height: 50px; padding: 0 14px;
+  font: 400 var(--mc-t-base)/1.2 var(--mc-font); color: var(--mc-ink);
+  background: var(--mc-white); border: 1.5px solid #B9C9C1; border-radius: var(--mc-r-control);
+}
+.mc-input:focus { outline: none; border-color: var(--mc-green); box-shadow: 0 0 0 3px rgba(15,122,84,.2); }
+.mc-field .mc-help { font-size: var(--mc-t-xs); color: var(--mc-slate); }
+.mc-field--error .mc-input { border-color: var(--mc-red); }
+.mc-field--error .mc-help { color: var(--mc-expired-fg); }
+
+/* ---------- Logo ---------- */
+.mc-logo { display: inline-flex; align-items: center; text-decoration: none; }
+.mc-logo img { height: 40px; width: auto; }

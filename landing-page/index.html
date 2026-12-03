@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediCole – Pharmacy billing, stock and expiry software for Indian medical stores</title>
+  <meta name="description" content="MediCole is pharmacy billing software for Indian medical stores. Scan to bill, FEFO stock, expiry alerts, Schedule H, H1 and X checks, GST bills, and a desktop app that works offline. By Coledra Solutions Pvt. Ltd.">
+  <meta name="theme-color" content="#0F7A54">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MediCole – Pharmacy billing that never sells an expired strip">
+  <meta property="og:description" content="Scan to bill, expiry alerts, Schedule H/H1/X compliance and offline desktop billing for Indian medical stores.">
+  <meta property="og:image" content="assets/social/medicole-og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&family=Mukta:wght@500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/medicole.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-batch" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4 8-4V7M12 11v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M10 21V6M15 21v-8M20 21V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-reorder" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V4a1 1 0 0 1 1-1zM9 9h6M9 13h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 4h11M7 8.5h11M7 4h3.5a4.5 4.5 0 0 1 0 9H7l8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l3-4 3 2 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gst" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 16l8-8M8.5 9a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zM15.5 16a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="mc-wrap nav__inner">
+    <a class="mc-logo" href="#top" aria-label="MediCole home">
+      <img src="assets/logo/medicole-logo-primary.svg" alt="MediCole" width="210" height="64">
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#billing">Billing</a>
+      <a href="#expiry">Expiry</a>
+      <a href="#compliance">Prescriptions</a>
+      <a href="#offline">Offline</a>
+      <a href="#features">All features</a>
+    </nav>
+    <a class="mc-btn mc-btn--primary mc-btn--small" href="#demo">Book a free demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="mc-wrap hero__grid">
+      <div class="hero__copy">
+        <p class="hero__by">Pharmacy billing software for Indian medical stores</p>
+        <h1 class="hero__title">The billing counter that never lets an expired strip leave your shop.</h1>
+        <p class="hero__lede">Scan the pack, MediCole picks the right batch, checks the prescription rule and prints the GST bill. It works in the browser and as a Windows app that keeps billing when the internet goes off.</p>
+        <div class="hero__cta">
+          <a class="mc-btn mc-btn--primary" href="#demo">Book a free demo</a>
+          <a class="mc-btn mc-btn--secondary" href="#features">See all features</a>
+        </div>
+        <p class="hero__hindi mc-hindi" lang="hi">स्कैन करें, बिल बनाएं, एक्सपायरी से बचें।</p>
+      </div>
+
+      <div class="counter" aria-label="Example: a bill being made in MediCole">
+        <div class="scanbar" aria-hidden="true">
+          <svg class="scanbar__icon"><use href="#i-scan"/></svg>
+          <span class="scanbar__label">Scan or type medicine</span>
+          <span class="scanbar__code" id="scanCode">8901234567012</span>
+        </div>
+
+        <div class="receipt" id="receipt">
+          <div class="receipt__head">
+            <strong>Shree Sai Medical Store</strong>
+            <span>GSTIN 27ABCDE1234F1Z5 · DL 20B/21B-MH-0412</span>
+            <span>Bill MC-D1-2627-00412 · 03 Dec 2026</span>
+          </div>
+          <ol class="receipt__items" id="receiptItems">
+            <li class="ritem">
+              <div class="ritem__row"><span class="ritem__name">Paracetamol 650 Tab</span><span class="ritem__amt">60.00</span></div>
+              <div class="ritem__meta">2 strip × 30.00 <span class="mc-sch mc-sch--otc">OTC</span></div>
+            </li>
+            <li class="ritem">
+              <div class="ritem__row"><span class="ritem__name">Azithromycin 500 Tab</span><span class="ritem__amt">118.50</span></div>
+              <div class="ritem__meta">1 strip <span class="mc-sch mc-sch--h">H</span> <span class="ritem__ok"><svg><use href="#i-check"/></svg>Prescription seen</span></div>
+            </li>
+            <li class="ritem ritem--flag">
+              <div class="ritem__row"><span class="ritem__name">Pantoprazole 40 Tab</span><span class="ritem__amt">149.00</span></div>
+              <div class="ritem__meta">1 strip, batch PT2311, exp 12/26 <span class="mc-tag mc-tag--sellfirst">Sell first</span></div>
+            </li>
+            <li class="ritem">
+              <div class="ritem__row"><span class="ritem__name">Calcium + Vitamin D3 Tab</span><span class="ritem__amt">112.00</span></div>
+              <div class="ritem__meta">1 strip × 112.00</div>
+            </li>
+          </ol>
+          <div class="receipt__totals" id="receiptTotals">
+            <div><span>Taxable value</span><span>418.57</span></div>
+            <div><span>CGST 2.5% + SGST 2.5%</span><span>20.93</span></div>
+            <div><span>Round off</span><span>+0.50</span></div>
+            <div class="receipt__grand"><span>Total (UPI)</span><span>₹440</span></div>
+            <p class="receipt__saved">You saved ₹46.00 on MRP</p>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status">
+          <svg><use href="#i-batch"/></svg>
+          <span>Batch PT2208 is expired and was skipped. MediCole billed PT2311 instead.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FACT STRIP ============ -->
+  <section class="facts" aria-label="Works with what you already have">
+    <ul class="mc-wrap facts__list">
+      <li><svg><use href="#i-scan"/></svg>Any USB or Bluetooth barcode scanner</li>
+      <li><svg><use href="#i-print"/></svg>80 mm thermal and A4 bills</li>
+      <li><svg><use href="#i-gst"/></svg>GST bills with CGST/SGST split</li>
+      <li><svg><use href="#i-desktop"/></svg>Windows desktop and web browser</li>
+    </ul>
+  </section>
+
+  <!-- ============ BILLING ============ -->
+  <section class="section" id="billing">
+    <div class="mc-wrap">
+      <div class="section__head">
+        <h2 class="section__title">A bill in three steps, even in the evening rush</h2>
+        <p class="section__lede">Your counter staff already know billing. MediCole keeps the screen to what they need: big text, one search box and keys for everything.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">1</span>
+          <h3>Scan the pack</h3>
+          <p>Point the scanner at the strip or carton. 2D scanners read the GS1 DataMatrix or QR code, so batch and expiry fill in on their own. No barcode? Search by brand, composition or the first few letters.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <h3>MediCole picks the batch</h3>
+          <p>The batch that expires first is billed first (FEFO). Expired batches are never billed. Batches close to expiry show in marigold so you can offer them to the customer first.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <h3>Take payment and print</h3>
+          <p>Cash with change shown, UPI, card or credit (udhaar). Press F10 to save and print on your thermal printer. The bill carries your shop name, GSTIN, drug licence and pharmacist details.</p>
+        </li>
+      </ol>
+
+      <div class="billing-more">
+        <ul class="ticks">
+          <li><svg><use href="#i-check"/></svg>Sell full strips or loose tablets. Stock is kept in units.</li>
+          <li><svg><use href="#i-check"/></svg>Item discount, bill discount and rounding to the nearest rupee.</li>
+          <li><svg><use href="#i-check"/></svg>Customers and doctors are remembered by mobile number.</li>
+          <li><svg><use href="#i-check"/></svg>Reprint any bill (marked “Duplicate”), take returns, cancel the same day.</li>
+          <li><svg><use href="#i-check"/></svg>Full-screen POS mode with large fonts for the counter.</li>
+          <li><svg><use href="#i-check"/></svg>“You saved ₹…” and amount in words printed on every bill.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHORTCUTS ============ -->
+  <section class="keys" aria-labelledby="keys-title">
+    <div class="mc-wrap keys__inner">
+      <div>
+        <h2 id="keys-title" class="keys__title">Your hands stay on the keyboard</h2>
+        <p class="keys__lede">Every common action has a key. New staff learn them in a day.</p>
+      </div>
+      <dl class="keys__grid">
+        <div><dt><kbd class="mc-key">F10</kbd></dt><dd>Save and print</dd></div>
+        <div><dt><kbd class="mc-key">F9</kbd></dt><dd>Save bill</dd></div>
+        <div><dt><kbd class="mc-key">F8</kbd></dt><dd>Clear bill</dd></div>
+        <div><dt><kbd class="mc-key">F7</kbd></dt><dd>Attach prescription</dd></div>
+        <div><dt><kbd class="mc-key">F2</kbd></dt><dd>Billing</dd></div>
+        <div><dt><kbd class="mc-key">F3</kbd></dt><dd>Stock in</dd></div>
+        <div><dt><kbd class="mc-key">F4</kbd></dt><dd>Stock</dd></div>
+        <div><dt><kbd class="mc-key">F6</kbd></dt><dd>Expiry list</dd></div>
+        <div><dt><kbd class="mc-key">Alt</kbd><span class="plus">+</span><kbd class="mc-key">1–4</kbd></dt><dd>Cash, UPI, card, credit</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ EXPIRY ============ -->
+  <section class="section section--white" id="expiry">
+    <div class="mc-wrap expiry">
+      <div class="expiry__copy">
+        <h2 class="section__title">See expiry coming, months before it costs you</h2>
+        <p class="section__lede">Every batch carries a colour, on the billing screen, the stock list and the dashboard. Staff can suggest the right strip to customers before it becomes a loss.</p>
+        <dl class="levels">
+          <div><dt><span class="mc-tag mc-tag--expired">Expired</span></dt><dd>Blocked at billing. Take it off the shelf, then return it to the supplier or write it off in one go.</dd></div>
+          <div><dt><span class="mc-tag mc-tag--sellfirst">Sell first</span></dt><dd>Expires within 30 days. Shows on the dashboard with its rack location.</dd></div>
+          <div><dt><span class="mc-tag mc-tag--soon">Expiring soon</span></dt><dd>Expires within 90 days. Time to plan returns or push sales.</dd></div>
+          <div><dt><span class="mc-tag mc-tag--ok">Good</span></dt><dd>More than 90 days left. Nothing to do.</dd></div>
+        </dl>
+        <p class="note">You can change the 30 and 90 day limits for your shop. Stock-in warns you about short-expiry batches and refuses batches that have already expired.</p>
+      </div>
+
+      <div class="rack" aria-label="Example rack showing batches coloured by expiry">
+        <div class="rack__filters" role="group" aria-label="Highlight batches">
+          <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="expired" aria-pressed="false">Expired</button>
+          <button type="button" class="chip" data-filter="sellfirst" aria-pressed="false">Sell first</button>
+          <button type="button" class="chip" data-filter="soon" aria-pressed="false">Expiring soon</button>
+        </div>
+        <div class="rack__shelf">
+          <span class="rack__label">Rack A2</span>
+          <div class="pack" data-status="ok"><b>Metformin 500</b><span>Exp 08/28</span></div>
+          <div class="pack" data-status="sellfirst"><b>Pantoprazole 40</b><span>Exp 12/26</span></div>
+          <div class="pack" data-status="ok"><b>Atorvastatin 10</b><span>Exp 05/28</span></div>
+          <div class="pack" data-status="soon"><b>Cetirizine 10</b><span>Exp 02/27</span></div>
+        </div>
+        <div class="rack__shelf">
+          <span class="rack__label">Rack B1</span>
+          <div class="pack" data-status="expired"><b>Amoxicillin 500</b><span>Exp 11/26</span></div>
+          <div class="pack" data-status="ok"><b>Telmisartan 40</b><span>Exp 10/27</span></div>
+          <div class="pack" data-status="sellfirst"><b>ORS Sachet</b><span>Exp 12/26</span></div>
+          <div class="pack" data-status="ok"><b>Thyroxine 50</b><span>Exp 03/28</span></div>
+        </div>
+        <div class="rack__shelf">
+          <span class="rack__label">Rack C3</span>
+          <div class="pack" data-status="soon"><b>Cough Syrup 100 ml</b><span>Exp 01/27</span></div>
+          <div class="pack" data-status="ok"><b>Vitamin B12</b><span>Exp 07/27</span></div>
+          <div class="pack" data-status="expired"><b>Eye Drops 10 ml</b><span>Exp 10/26</span></div>
+          <div class="pack" data-status="ok"><b>Calcium + D3</b><span>Exp 09/27</span></div>
+        </div>
+        <p class="rack__count" id="rackCount" aria-live="polite">12 batches on 3 racks</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPLIANCE ============ -->
+  <section class="section" id="compliance">
+    <div class="mc-wrap">
+      <div class="section__head">
+        <h2 class="section__title">Prescription rules, checked at the counter</h2>
+        <p class="section__lede">MediCole follows the Drugs and Cosmetics Rules, 1945 (Rule 65) as applied by CDSCO and the Pharmacy Council of India. Set the schedule once in the medicine master and the bill asks for the right details every time.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="sched">
+          <caption class="mc-visually-hidden">What MediCole asks for at billing, by drug schedule</caption>
+          <thead>
+            <tr><th scope="col">Schedule</th><th scope="col">Examples</th><th scope="col">What MediCole asks for before billing</th><th scope="col">Record kept</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="mc-sch mc-sch--otc">OTC</span></th>
+              <td data-label="Examples">Paracetamol, ORS, antacids</td>
+              <td data-label="What MediCole asks for before billing">Nothing extra.</td>
+              <td data-label="Record kept">Normal bill</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mc-sch mc-sch--h">H</span></th>
+              <td data-label="Examples">Antibiotics, diabetes, BP and thyroid medicines</td>
+              <td data-label="What MediCole asks for before billing">Patient and doctor name. Pharmacist ticks “Prescription seen” or attaches a scan. You can make the scan compulsory.</td>
+              <td data-label="Record kept">Rx sales report</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mc-sch mc-sch--h1">H1</span></th>
+              <td data-label="Examples">Some newer antibiotics, anti-TB drugs, certain sedatives</td>
+              <td data-label="What MediCole asks for before billing">Everything for H, plus the doctor’s address or registration number.</td>
+              <td data-label="Record kept">Schedule H1 register, made automatically. Keep for 3 years.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mc-sch mc-sch--x">X</span></th>
+              <td data-label="Examples">Narcotic and psychotropic medicines (NDPS)</td>
+              <td data-label="What MediCole asks for before billing">A prescription scan is required. The bill cannot be saved without it.</td>
+              <td data-label="Record kept">Separate X / NDPS register. Keep the copy for 2 years.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rx-extra">
+        <div class="rx-extra__item">
+          <svg><use href="#i-lock"/></svg>
+          <p><strong>Only pharmacists sell Rx medicines.</strong> Billing operators can sell OTC items. Prescription medicines need a user with pharmacist permission, as Rule 65(2) expects, and the pharmacist’s name and registration number print on the bill.</p>
+        </div>
+        <div class="rx-extra__item">
+          <svg><use href="#i-camera"/></svg>
+          <p><strong>Scan prescriptions with what you have.</strong> Use a webcam, a phone camera, or upload an image or PDF. The scan is stored with the bill and syncs with it.</p>
+        </div>
+      </div>
+      <p class="note">MediCole enforces the schedule you set for each medicine. Always confirm it from the pack label and the latest CDSCO notifications.</p>
+    </div>
+  </section>
+
+  <!-- ============ OFFLINE ============ -->
+  <section class="section section--deep" id="offline">
+    <div class="mc-wrap offline">
+      <div class="offline__copy">
+        <h2 class="section__title">Internet gone? Keep billing.</h2>
+        <p class="section__lede">The desktop app keeps a full copy of your shop on the computer. Billing, stock and reports work without internet. When the connection comes back, MediCole syncs on its own every 5 minutes, or when you click the sync badge.</p>
+        <ul class="ticks ticks--dark">
+          <li><svg><use href="#i-check"/></svg>No data lost in a power cut. Every bill is written to disk the moment you save it.</li>
+          <li><svg><use href="#i-check"/></svg>Two counters can sell the same batch offline. Stock still adds up after sync.</li>
+          <li><svg><use href="#i-check"/></svg>Bill numbers carry a counter code, so they never clash. They restart each financial year.</li>
+          <li><svg><use href="#i-check"/></svg>Automatic daily backup on the computer, with the last 14 days kept.</li>
+        </ul>
+      </div>
+
+      <div class="sync" aria-label="Diagram: two shop computers and the web app share one central database">
+        <div class="sync__node sync__node--cloud">
+          <svg><use href="#i-cloud"/></svg>
+          <b>MediCole Cloud</b>
+          <span>One record of every shop</span>
+        </div>
+        <div class="sync__lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="sync__row">
+          <div class="sync__node">
+            <svg><use href="#i-desktop"/></svg>
+            <b>Counter 1</b>
+            <span class="sync__state sync__state--off">Offline, billing</span>
+            <code>MC-D1-2627-00412</code>
+          </div>
+          <div class="sync__node">
+            <svg><use href="#i-desktop"/></svg>
+            <b>Counter 2</b>
+            <span class="sync__state">Synced 2 min ago</span>
+            <code>MC-D2-2627-00187</code>
+          </div>
+          <div class="sync__node">
+            <svg><use href="#i-globe"/></svg>
+            <b>Owner, on the web</b>
+            <span class="sync__state">Online</span>
+            <code>MC-W-2627-00033</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ALL FEATURES ============ -->
+  <section class="section section--white" id="features">
+    <div class="mc-wrap">
+      <div class="section__head">
+        <h2 class="section__title">Everything else a medical store runs on</h2>
+        <p class="section__lede">From the first carton you receive to the GST summary your CA asks for.</p>
+      </div>
+
+      <div class="groups">
+        <div class="group">
+          <h3 class="group__title">Stock</h3>
+          <ul class="flist">
+            <li><svg><use href="#i-in"/></svg><div><b>Stock in by scanning</b><p>Scan each pack. Scan again to add one more. A new medicine opens a short form with the barcode already filled in.</p></div></li>
+            <li><svg><use href="#i-invoice"/></svg><div><b>Supplier invoices</b><p>Free quantity, discount, GST and MRP per line. The same invoice number cannot be entered twice.</p></div></li>
+            <li><svg><use href="#i-stock"/></svg><div><b>Balance stock</b><p>Batch-wise stock with value at MRP and at cost. Export to Excel.</p></div></li>
+            <li><svg><use href="#i-reorder"/></svg><div><b>Low stock and reorder list</b><p>See what is running out and how much to order.</p></div></li>
+            <li><svg><use href="#i-batch"/></svg><div><b>Adjustments with a trail</b><p>Count corrections, damage, write-offs and supplier returns. Every change is recorded.</p></div></li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3 class="group__title">Money and reports</h3>
+          <ul class="flist">
+            <li><svg><use href="#i-rupee"/></svg><div><b>Credit (udhaar) ledger</b><p>Track each customer’s dues and record payments when they come in.</p></div></li>
+            <li><svg><use href="#i-return"/></svg><div><b>Returns and cancellations</b><p>Full or part returns. Returned items go back into stock.</p></div></li>
+            <li><svg><use href="#i-chart"/></svg><div><b>Day-wise sales</b><p>Cash, UPI, card and credit split for every day, in Indian time.</p></div></li>
+            <li><svg><use href="#i-gst"/></svg><div><b>GST summary</b><p>Rate-wise and HSN-wise sales, plus input GST on purchases. Helps with GSTR-1 and GSTR-3B.</p></div></li>
+            <li><svg><use href="#i-book"/></svg><div><b>Registers and top sellers</b><p>H1 register, X/NDPS register, all Rx sales, top-selling medicines and stock valuation.</p></div></li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h3 class="group__title">Shop and team</h3>
+          <ul class="flist">
+            <li><svg><use href="#i-store"/></svg><div><b>One shop or many</b><p>Each shop has its own name, GSTIN, drug licence and bill prefix, and sees only its own data.</p></div></li>
+            <li><svg><use href="#i-user"/></svg><div><b>Roles for every person</b><p>Owner, pharmacist, billing operator, stock keeper and accountant each see only what they need.</p></div></li>
+            <li><svg><use href="#i-log"/></svg><div><b>Activity log</b><p>Every login, bill, return, stock change and settings change, with who did it and when.</p></div></li>
+            <li><svg><use href="#i-backup"/></svg><div><b>Backups</b><p>Automatic daily backups on the desktop, plus a manual backup any time.</p></div></li>
+            <li><svg><use href="#i-print"/></svg><div><b>Bills in your shop’s name</b><p>Thermal 80 mm or A4, with GSTIN, drug licence numbers and pharmacist registration.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HARDWARE ============ -->
+  <section class="section section--tight" aria-labelledby="hw-title">
+    <div class="mc-wrap hw">
+      <h2 id="hw-title" class="hw__title">Use the hardware you already own</h2>
+      <dl class="hw__list">
+        <div><dt><svg><use href="#i-scan"/></svg>Barcode scanner</dt><dd>Any USB or Bluetooth scanner in keyboard mode. A 2D scanner also reads QR and DataMatrix codes.</dd></div>
+        <div><dt><svg><use href="#i-print"/></svg>Printer</dt><dd>Any 80 mm thermal printer, such as Epson TM-T82 or TVS RP3160, or any A4 printer.</dd></div>
+        <div><dt><svg><use href="#i-camera"/></svg>Prescription scan</dt><dd>A webcam, a phone camera or a flatbed scanner.</dd></div>
+        <div><dt><svg><use href="#i-desktop"/></svg>Computer</dt><dd>A Windows PC for the desktop app, or any device with a browser for the web version.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--white" id="faq">
+    <div class="mc-wrap faq">
+      <h2 class="section__title">Questions shop owners ask us</h2>
+      <div class="faq__list">
+        <details>
+          <summary>I am moving from paper or another software. How do I start?</summary>
+          <p>Enter your opening stock once, by scanning packs or typing them in. Our team helps you set up your shop details, GSTIN, drug licence numbers and printer on the first day.</p>
+        </details>
+        <details>
+          <summary>What happens if the internet is down for a whole day?</summary>
+          <p>Keep billing on the desktop app. Everything is saved on the computer. When the internet returns, MediCole sends the day’s bills and stock changes to the cloud on its own.</p>
+        </details>
+        <details>
+          <summary>Can my staff bill Schedule H medicines?</summary>
+          <p>Only users with pharmacist permission can bill prescription medicines. Billing operators can sell OTC items. You decide who gets which role.</p>
+        </details>
+        <details>
+          <summary>Does MediCole decide which schedule a medicine belongs to?</summary>
+          <p>No. You set the schedule for each medicine from the pack label. MediCole then enforces that rule on every bill.</p>
+        </details>
+        <details>
+          <summary>Do I need a special barcode scanner or printer?</summary>
+          <p>No. Any scanner that types into a text box works, and any thermal or A4 printer that Windows can print to.</p>
+        </details>
+        <details>
+          <summary>Can I see my shop’s sales from home?</summary>
+          <p>Yes. Log in to the web version from any phone or computer to see sales, stock and expiry for your shop.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEMO ============ -->
+  <section class="demo" id="demo">
+    <div class="mc-wrap demo__grid">
+      <div class="demo__copy">
+        <h2 class="demo__title">See MediCole on your own counter</h2>
+        <p>Tell us about your shop. We will call you to set up a free demo with your medicines, your scanner and your printer.</p>
+        <p class="demo__hindi mc-hindi" lang="hi">हिंदी में डेमो भी उपलब्ध है।</p>
+      </div>
+      <form class="demo__form" id="demoForm" novalidate data-email="sales@coledrasolutions.com">
+        <div class="mc-field">
+          <label for="f-name">Your name</label>
+          <input class="mc-input" id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="mc-field">
+          <label for="f-shop">Medical store name</label>
+          <input class="mc-input" id="f-shop" name="shop" required>
+        </div>
+        <div class="demo__two">
+          <div class="mc-field">
+            <label for="f-city">City</label>
+            <input class="mc-input" id="f-city" name="city" autocomplete="address-level2">
+          </div>
+          <div class="mc-field" id="mobileField">
+            <label for="f-mobile">Mobile number</label>
+            <input class="mc-input" id="f-mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" required aria-describedby="f-mobile-help">
+            <span class="mc-help" id="f-mobile-help">10-digit mobile number</span>
+          </div>
+        </div>
+        <button class="mc-btn mc-btn--on-dark" type="submit">Book a free demo</button>
+        <p class="demo__status" id="demoStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="mc-wrap foot__inner">
+    <div class="foot__brand">
+      <img src="assets/logo/medicole-logo-endorsed-reversed.svg" alt="MediCole by Coledra Solutions" width="290" height="72">
+      <p>Pharmacy billing, stock and expiry management for Indian medical stores.</p>
+    </div>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="#billing">Billing</a>
+      <a href="#expiry">Expiry alerts</a>
+      <a href="#compliance">Prescriptions</a>
+      <a href="#offline">Offline desktop</a>
+      <a href="#faq">Questions</a>
+      <a href="style-guide.html">Brand style guide</a>
+    </nav>
+  </div>
+  <div class="mc-wrap foot__legal">
+    <p>© 2026 Coledra Solutions Pvt. Ltd. MediCole is a product of Coledra Solutions Pvt. Ltd.</p>
+  </div>
+</footer>
+
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>

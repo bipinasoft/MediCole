@@ -1,0 +1,78 @@
+name,generic_name,manufacturer,dosage_form,schedule,pack_label,units_per_pack,gst_rate,hsn_code,is_cold_chain
+Dolo 650,Paracetamol 650mg,Micro Labs,Tablet,OTC,Strip,15,5,3004,0
+Calpol 500,Paracetamol 500mg,GSK,Tablet,OTC,Strip,15,5,3004,0
+Crocin Advance,Paracetamol 500mg,GSK,Tablet,OTC,Strip,15,5,3004,0
+Combiflam,Ibuprofen 400mg + Paracetamol 325mg,Sanofi,Tablet,H,Strip,20,5,3004,0
+Voveran 50,Diclofenac 50mg,Novartis,Tablet,H,Strip,10,5,3004,0
+Zerodol-P,Aceclofenac 100mg + Paracetamol 325mg,Ipca,Tablet,H,Strip,10,5,3004,0
+Ultracet,Tramadol 37.5mg + Paracetamol 325mg,Janssen,Tablet,H1,Strip,15,5,3004,0
+Meftal-Spas,Mefenamic acid 250mg + Dicyclomine 10mg,Blue Cross,Tablet,H,Strip,10,5,3004,0
+Cyclopam,Dicyclomine 20mg + Paracetamol 500mg,Indoco,Tablet,H,Strip,15,5,3004,0
+Augmentin 625 Duo,Amoxicillin 500mg + Clavulanic acid 125mg,GSK,Tablet,H,Strip,10,5,3004,0
+Mox 500,Amoxicillin 500mg,Sun Pharma,Capsule,H,Strip,10,5,3004,0
+Azithral 500,Azithromycin 500mg,Alembic,Tablet,H,Strip,3,5,3004,0
+Azee 500,Azithromycin 500mg,Cipla,Tablet,H,Strip,3,5,3004,0
+Taxim-O 200,Cefixime 200mg,Alkem,Tablet,H1,Strip,10,5,3004,0
+Zifi 200,Cefixime 200mg,FDC,Tablet,H1,Strip,10,5,3004,0
+Cifran 500,Ciprofloxacin 500mg,Sun Pharma,Tablet,H,Strip,10,5,3004,0
+Levoflox 500,Levofloxacin 500mg,Cipla,Tablet,H1,Strip,10,5,3004,0
+Doxy-1 L-DR Forte,Doxycycline 100mg + Lactic acid bacillus,USV,Capsule,H,Strip,10,5,3004,0
+Metrogyl 400,Metronidazole 400mg,J.B. Chemicals,Tablet,H,Strip,15,5,3004,0
+Monocef 1g,Ceftriaxone 1g,Aristo,Injection,H1,Vial,1,5,3004,0
+Forcan 150,Fluconazole 150mg,Cipla,Tablet,H,Strip,1,5,3004,0
+Pan 40,Pantoprazole 40mg,Alkem,Tablet,H,Strip,15,5,3004,0
+Pantocid 40,Pantoprazole 40mg,Sun Pharma,Tablet,H,Strip,15,5,3004,0
+Omez 20,Omeprazole 20mg,Dr. Reddy's,Capsule,H,Strip,20,5,3004,0
+Razo 20,Rabeprazole 20mg,Dr. Reddy's,Tablet,H,Strip,15,5,3004,0
+Rablet 20,Rabeprazole 20mg,Lupin,Tablet,H,Strip,15,5,3004,0
+Digene,Antacid (Magnesium/Aluminium hydroxide + Simethicone),Abbott,Tablet,OTC,Strip,15,5,3004,0
+Gelusil MPS,Antacid (Magnesium/Aluminium hydroxide + Simethicone),Pfizer,Tablet,OTC,Strip,15,5,3004,0
+Emeset 4,Ondansetron 4mg,Cipla,Tablet,H,Strip,10,5,3004,0
+Domstal 10,Domperidone 10mg,Torrent,Tablet,H,Strip,10,5,3004,0
+Electral,Oral rehydration salts (WHO),FDC,Powder,OTC,Sachet,1,5,3004,0
+Dulcolax 5,Bisacodyl 5mg,Sanofi,Tablet,OTC,Strip,10,5,3004,0
+Cremaffin,Liquid paraffin + Milk of magnesia,Abbott,Syrup,OTC,Bottle,1,5,3004,0
+Glycomet 500,Metformin 500mg,USV,Tablet,H,Strip,20,5,3004,0
+Glycomet GP 1,Glimepiride 1mg + Metformin 500mg,USV,Tablet,H,Strip,15,5,3004,0
+Amaryl 1,Glimepiride 1mg,Sanofi,Tablet,H,Strip,30,5,3004,0
+Huminsulin R 40 IU,Human insulin (regular) 40 IU/ml,Eli Lilly,Injection,H,Vial,1,5,3004,1
+Atorva 10,Atorvastatin 10mg,Zydus,Tablet,H,Strip,15,5,3004,0
+Rosuvas 10,Rosuvastatin 10mg,Sun Pharma,Tablet,H,Strip,15,5,3004,0
+Telma 40,Telmisartan 40mg,Glenmark,Tablet,H,Strip,15,5,3004,0
+Telma-H,Telmisartan 40mg + Hydrochlorothiazide 12.5mg,Glenmark,Tablet,H,Strip,15,5,3004,0
+Amlong 5,Amlodipine 5mg,Micro Labs,Tablet,H,Strip,15,5,3004,0
+Stamlo 5,Amlodipine 5mg,Dr. Reddy's,Tablet,H,Strip,15,5,3004,0
+Losar 50,Losartan 50mg,Unichem,Tablet,H,Strip,15,5,3004,0
+Met XL 25,Metoprolol succinate 25mg,Ajanta,Tablet,H,Strip,10,5,3004,0
+Ecosprin 75,Aspirin 75mg,USV,Tablet,H,Strip,14,5,3004,0
+Clopilet 75,Clopidogrel 75mg,Sun Pharma,Tablet,H,Strip,15,5,3004,0
+Thyronorm 50,Thyroxine 50mcg,Abbott,Tablet,H,Bottle,120,5,3004,0
+Eltroxin 50,Thyroxine 50mcg,GSK,Tablet,H,Bottle,120,5,3004,0
+Wysolone 10,Prednisolone 10mg,Pfizer,Tablet,H,Strip,15,5,3004,0
+Allegra 120,Fexofenadine 120mg,Sanofi,Tablet,H,Strip,10,5,3004,0
+Okacet,Cetirizine 10mg,Cipla,Tablet,H,Strip,10,5,3004,0
+Montair LC,Montelukast 10mg + Levocetirizine 5mg,Cipla,Tablet,H,Strip,15,5,3004,0
+Ascoril LS,Ambroxol + Levosalbutamol + Guaiphenesin,Glenmark,Syrup,H,Bottle,1,5,3004,0
+Benadryl Cough Formula,Diphenhydramine + Ammonium chloride + Sodium citrate,J&J,Syrup,OTC,Bottle,1,5,3004,0
+Asthalin Inhaler,Salbutamol 100mcg/dose,Cipla,Inhaler,H,Piece,1,5,3004,0
+Vertin 16,Betahistine 16mg,Abbott,Tablet,H,Strip,15,5,3004,0
+Stemetil MD,Prochlorperazine 5mg,Abbott,Tablet,H,Strip,10,5,3004,0
+Alprax 0.25,Alprazolam 0.25mg,Torrent,Tablet,H1,Strip,15,5,3004,0
+Zolfresh 10,Zolpidem 10mg,Abbott,Tablet,H1,Strip,10,5,3004,0
+Clonotril 0.5,Clonazepam 0.5mg,Torrent,Tablet,H,Strip,10,5,3004,0
+Zentel,Albendazole 400mg,GSK,Tablet,H,Strip,1,5,3004,0
+Becosules,Vitamin B-complex + Vitamin C,Pfizer,Capsule,OTC,Strip,20,5,3004,0
+Shelcal 500,Calcium 500mg + Vitamin D3,Torrent,Tablet,OTC,Strip,15,5,3004,0
+Limcee,Vitamin C 500mg,Abbott,Tablet,OTC,Strip,15,5,3004,0
+Neurobion Forte,Vitamin B1 + B6 + B12,P&G Health,Tablet,OTC,Strip,30,5,3004,0
+Zincovit,Multivitamin + Zinc,Apex,Tablet,OTC,Strip,15,5,3004,0
+Supradyn,Multivitamin + Minerals,Bayer,Tablet,OTC,Strip,15,5,3004,0
+Dexorange,Iron + Vitamin B12 + Folic acid,Franco-Indian,Syrup,OTC,Bottle,1,5,3004,0
+Volini Gel 30g,Diclofenac + Methyl salicylate + Menthol,Sun Pharma,Gel,OTC,Tube,1,5,3004,0
+Moov 50g,Diclofenac / herbal pain relief,Reckitt,Cream,OTC,Tube,1,5,3004,0
+Soframycin Cream,Framycetin 1%,Sanofi,Cream,H,Tube,1,5,3004,0
+Betadine Ointment,Povidone iodine 5%,Win-Medicare,Ointment,OTC,Tube,1,5,3004,0
+Candid Cream,Clotrimazole 1%,Glenmark,Cream,OTC,Tube,1,5,3004,0
+Vigamox Eye Drops,Moxifloxacin 0.5%,Novartis,Drops,H1,Bottle,1,5,3004,0
+Refresh Tears,Carboxymethylcellulose 0.5%,Allergan,Drops,OTC,Bottle,1,5,3004,0
+Digital Thermometer,Clinical digital thermometer,Generic,Device,OTC,Piece,1,5,9025,0

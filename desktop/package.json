@@ -1,0 +1,31 @@
+{
+  "name": "rn-medical-store-desktop",
+  "productName": "RN Medical Store",
+  "version": "1.0.0",
+  "description": "RN Medical Store – offline pharmacy billing for desktop",
+  "main": "main.js",
+  "author": "RN Medical Store",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.6.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "in.rnmedical.store",
+    "productName": "RN Medical Store",
+    "directories": { "output": "release" },
+    "files": ["main.js", "preload.js", "splash.html", "package.json"],
+    "extraResources": [
+      { "from": "../backend/dist/rnmedical-server", "to": "backend" },
+      { "from": "../frontend/dist", "to": "frontend" }
+    ],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "perMachine": false },
+    "linux": { "target": "AppImage" },
+    "mac": { "target": "dmg" }
+  }
+}

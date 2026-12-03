@@ -1,0 +1,28 @@
+# Central server for the web version + desktop sync.
+#   docker compose up -d --build      -> open http://SERVER_IP:8000
+# Put it behind HTTPS (nginx / Caddy / cloud load balancer) before going live.
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_DB: rnmedical
+      POSTGRES_USER: rnmedical
+      POSTGRES_PASSWORD: change-this-db-password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  app:
+    build: .
+    restart: always
+    depends_on: [db]
+    ports:
+      - "8000:8000"
+    environment:
+      APP_MODE: server
+      DATABASE_URL: postgresql+psycopg2://rnmedical:change-this-db-password@db:5432/rnmedical
+      SECRET_KEY: change-this-to-a-long-random-secret
+      SUPERADMIN_USERNAME: superadmin
+      SUPERADMIN_PASSWORD: Admin@123
+      CORS_ORIGINS: http://localhost:5173
+volumes:
+  pgdata:

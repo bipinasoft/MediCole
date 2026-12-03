@@ -1,0 +1,9 @@
+{
+  "name": "RN Medical Store",
+  "short_name": "RN Medical",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#13372a",
+  "theme_color": "#128a5a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
