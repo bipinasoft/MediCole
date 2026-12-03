@@ -128,7 +128,7 @@ export function downloadCSV(filename, rows, columns) {
 
 export const SCHEDULE_COLORS = { OTC: 'gray', G: 'blue', H: 'orange', H1: 'red', X: 'purple', NDPS: 'purple' }
 export const RX = ['H', 'H1', 'X', 'NDPS']
-export const STATUS_LABEL = { EXPIRED: 'Expired', CRITICAL: 'Sell first', WARNING: 'Expiring soon', OK: 'OK' }
+export const STATUS_LABEL = { EXPIRED: 'Expired', CRITICAL: 'Sell first', WARNING: 'Expiring soon', OK: 'Good' }
 
 // ---------- WhatsApp click-to-chat (works on phone & computer, no setup)
 export function waNumber(phone) {

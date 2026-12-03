@@ -1,5 +1,5 @@
 @echo off
-REM Builds the Windows installer: release\RN Medical Store Setup x.y.z.exe
+REM Builds the Windows installer: release\MediCole Setup x.y.z.exe
 REM Needs: Node.js 18+ and Python 3.10+ installed on this Windows PC.
 setlocal
 cd /d %~dp0

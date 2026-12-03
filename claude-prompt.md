@@ -189,3 +189,20 @@ All the code is now on the `main` branch of https://github.com/bipinasoft/MediCo
 - **New `start-dev.sh`** so the app also starts with one command on macOS and Linux.
 - The old detailed README is now `docs/FEATURES.md`.
 - The new features still haven't been run end to end, because the backend on the PC hasn't been restarted. The README says this under "Testing status".
+
+---
+
+## Prompt 6 – Apply the MediCole brand
+
+> yes please update it
+
+### Answer 6
+
+The app is now MediCole on your PC and on GitHub (https://github.com/bipinasoft/MediCole).
+
+- **Name and logo:** the login page, sidebar, browser tab, phone home-screen icon, desktop app, splash screen and installer all show MediCole and its logo. The login page carries the tagline, the Hindi line and "by Coledra Solutions".
+- **Colours and font:** Counter Green, Deep Green and Marigold, with Fira Sans, matching the landing page.
+- **Expiry statuses:** "Expired", "Sell first · N days", "Expiring soon · N days" and "Good", in the brand's colours.
+- **Brand voice:** calm alerts with no exclamation marks, and buttons that name the action.
+- **Bills** still show the shop's own name. A small "MediCole" now appears next to "Billed by".
+- Internal file names stay the same so your existing data keeps working.

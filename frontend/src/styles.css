@@ -1,14 +1,35 @@
-/* RN Medical Store – simple, high-contrast UI for busy pharmacy counters */
+/* MediCole – brand tokens (see landing-page/assets/css/medicole.css and the brand guidelines) */
+@font-face { font-family: "Fira Sans"; font-weight: 400; font-display: swap; src: url("./assets/fonts/FiraSans-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Fira Sans"; font-weight: 500; font-display: swap; src: url("./assets/fonts/FiraSans-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Fira Sans"; font-weight: 600; font-display: swap; src: url("./assets/fonts/FiraSans-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Fira Sans"; font-weight: 700; font-display: swap; src: url("./assets/fonts/FiraSans-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Fira Sans"; font-weight: 800; font-display: swap; src: url("./assets/fonts/FiraSans-ExtraBold.ttf") format("truetype"); }
 :root {
-  --green: #128a5a; --green-d: #0d6b46; --green-l: #e6f5ee;
-  --red: #c62828; --red-l: #fdecea; --orange: #e65100; --orange-l: #fff3e0;
-  --yellow: #b58100; --yellow-l: #fff8d6; --blue: #1565c0; --blue-l: #e8f0fe;
-  --purple: #6a1b9a; --gray: #5f6b76; --gray-l: #f1f3f5; --line: #dde2e7;
-  --bg: #f5f7f9; --text: #1d2730; --radius: 10px;
+  /* MediCole palette */
+  --mc-green: #0F7A54; --mc-green-hover: #0C6646; --mc-deep: #0B3B32; --mc-mint: #DDF3E8; --mc-mint-soft: #EEF8F2;
+  --mc-marigold: #F2A20C; --mc-red: #D13C2F; --mc-paper: #F4F8F5; --mc-ink: #13201C; --mc-slate: #55655F;
+  --mc-line: #D5E0DA; --mc-leaf: #7FD8AE;
+  --mc-expired-bg: #FDE8E5; --mc-expired-fg: #A3271D;
+  --mc-sellfirst-bg: #FFF4DC; --mc-sellfirst-fg: #8A5A00;
+  --mc-soon-bg: #FFF9E8; --mc-soon-fg: #6E5A12;
+  --mc-ok-bg: #DDF3E8; --mc-ok-fg: #0B5E40;
+  --mc-font: "Fira Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mc-font-hindi: "Mukta", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  --mc-font-receipt: "Fira Mono", "Consolas", ui-monospace, monospace;
+  /* app aliases used across the screens */
+  --green: var(--mc-green); --green-d: var(--mc-green-hover); --green-l: var(--mc-mint);
+  --red: var(--mc-red); --red-l: var(--mc-expired-bg); --orange: var(--mc-sellfirst-fg); --orange-l: var(--mc-sellfirst-bg);
+  --yellow: var(--mc-soon-fg); --yellow-l: var(--mc-soon-bg); --blue: #1F5FA8; --blue-l: #E7F0FA;
+  --purple: #6A2C8C; --gray: var(--mc-slate); --gray-l: #EAF1EC; --line: var(--mc-line);
+  --bg: var(--mc-paper); --text: var(--mc-ink); --radius: 10px;
 }
 * { box-sizing: border-box }
 html, body, #root { height: 100% }
-body { margin: 0; font-family: 'Segoe UI', 'Noto Sans', Roboto, Arial, sans-serif; font-size: 15px; color: var(--text); background: var(--bg) }
+body { margin: 0; font-family: var(--mc-font); font-size: 16px; line-height: 1.45; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased }
+:lang(hi), .hindi { font-family: var(--mc-font-hindi) }
+h1, h2, h3, h4 { letter-spacing: -0.01em; font-weight: 700 }
+kbd, code, .mono { font-family: var(--mc-font-receipt) }
+:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--mc-paper), 0 0 0 5px var(--mc-green); border-radius: 6px }
 h2 { margin: 0 0 12px; font-size: 22px } h3 { margin: 0 0 10px; font-size: 18px } h4 { margin: 16px 0 8px; color: var(--green-d) }
 input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid #c4ccd4; border-radius: 8px; background: #fff; min-width: 0 }
 input:focus, select:focus { outline: 2px solid var(--green); border-color: var(--green) }
@@ -19,7 +40,7 @@ table input, table select { padding: 5px 6px }
 code.key { background: var(--gray-l); padding: 4px 6px; border-radius: 6px; word-break: break-all }
 
 /* buttons */
-.btn { font: inherit; border: 1px solid #c4ccd4; background: #fff; color: var(--text); padding: 8px 14px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; justify-content: center }
+.btn { font: inherit; font-weight: 500; border: 1px solid #c4ccd4; background: #fff; color: var(--text); padding: 8px 14px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; justify-content: center }
 .btn:hover { background: var(--gray-l) } .btn:disabled { opacity: .55; cursor: not-allowed }
 .btn.primary { background: var(--green); border-color: var(--green); color: #fff } .btn.primary:hover { background: var(--green-d) }
 .btn.danger { background: var(--red); border-color: var(--red); color: #fff }
@@ -30,14 +51,14 @@ kbd { font-size: 10px; background: rgba(255,255,255,.15); border-radius: 4px; pa
 
 /* layout */
 .app { display: flex; height: 100vh }
-.side { width: 230px; background: #13372a; color: #dfeee7; display: flex; flex-direction: column; flex-shrink: 0 }
+.side { width: 230px; background: var(--mc-deep); color: #E3F1EA; display: flex; flex-direction: column; flex-shrink: 0 }
 .app.small .side { width: 64px }
 .brand { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-weight: 700; font-size: 18px; cursor: pointer }
-.logo { background: var(--green); color: #fff; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 20px }
-.logo.big { width: 64px; height: 64px; font-size: 40px; border-radius: 16px }
+.brand-mark { width: 32px; height: 32px; flex-shrink: 0 } .brand-name { font-weight: 800; letter-spacing: -0.01em } .brand-name i { font-style: normal; color: var(--mc-leaf) }
+.login-logo { width: min(320px, 80vw); height: auto; margin: 0 auto }
 .side nav { display: flex; flex-direction: column; padding: 6px; gap: 2px; overflow-y: auto }
 .side nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: inherit; text-decoration: none; font-size: 15px }
-.side nav a:hover { background: rgba(255,255,255,.08) } .side nav a.active { background: var(--green); color: #fff }
+.side nav a:hover { background: rgba(255,255,255,.08) } .side nav a.active { background: var(--mc-green); color: #fff; box-shadow: inset 3px 0 0 var(--mc-marigold) }
 .ico { font-size: 19px; width: 24px; text-align: center }
 .main { flex: 1; display: flex; flex-direction: column; min-width: 0 }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px; background: #fff; border-bottom: 1px solid var(--line); gap: 12px }
@@ -47,12 +68,12 @@ kbd { font-size: 10px; background: rgba(255,255,255,.15); border-radius: 4px; pa
 .app.pos-full .side { display: none } .app.pos-full .top { padding: 4px 12px }
 
 .sync { border: 0; padding: 5px 10px; border-radius: 20px; font: inherit; font-size: 13px; cursor: pointer }
-.sync.ok { background: var(--green-l); color: var(--green-d) } .sync.pending { background: var(--yellow-l); color: var(--yellow) } .sync.off { background: var(--red-l); color: var(--red) }
+.sync.ok { background: var(--mc-ok-bg); color: var(--mc-ok-fg) } .sync.pending { background: var(--mc-sellfirst-bg); color: var(--mc-sellfirst-fg) } .sync.off { background: var(--mc-expired-bg); color: var(--mc-expired-fg) }
 
 /* cards & grids */
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px }
 .card.tight { padding: 12px; margin-bottom: 10px }
-.card.border-red { border-left: 5px solid var(--red) } .card.border-orange { border-left: 5px solid var(--orange) } .card.border-yellow { border-left: 5px solid var(--yellow) }
+.card.border-red { border-left: 5px solid var(--red) } .card.border-orange { border-left: 5px solid var(--mc-marigold) } .card.border-yellow { border-left: 5px solid var(--yellow) }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px }
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px }
@@ -77,30 +98,30 @@ kbd { font-size: 10px; background: rgba(255,255,255,.15); border-radius: 4px; pa
 .tbl { width: 100%; border-collapse: collapse } .tbl th { text-align: left; font-size: 13px; color: var(--gray); font-weight: 600; padding: 8px; border-bottom: 2px solid var(--line); background: #fafbfc; position: sticky; top: 0 }
 .tbl td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle } .tbl tr:hover td { background: #fafcfb }
 .tbl.compact td, .tbl.compact th { padding: 5px 8px; font-size: 14px }
-.row-orange td { background: var(--orange-l) !important } .row-red td { background: var(--red-l) !important }
+.row-orange td { background: var(--mc-sellfirst-bg) !important } .row-red td { background: var(--mc-expired-bg) !important }
 
 /* badges */
 .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap }
-.badge.gray { background: var(--gray-l); color: var(--gray) } .badge.green { background: var(--green-l); color: var(--green-d) }
-.badge.red { background: var(--red-l); color: var(--red) } .badge.orange { background: var(--orange-l); color: var(--orange) }
-.badge.yellow { background: var(--yellow-l); color: var(--yellow) } .badge.blue { background: var(--blue-l); color: var(--blue) }
+.badge.gray { background: var(--gray-l); color: var(--gray) } .badge.green { background: var(--mc-ok-bg); color: var(--mc-ok-fg) }
+.badge.red { background: var(--mc-expired-bg); color: var(--mc-expired-fg) } .badge.orange { background: var(--mc-sellfirst-bg); color: var(--mc-sellfirst-fg); box-shadow: inset 0 0 0 1px var(--mc-marigold) }
+.badge.yellow { background: var(--mc-soon-bg); color: var(--mc-soon-fg) } .badge.blue { background: var(--blue-l); color: var(--blue) }
 .badge.purple { background: #f3e5f5; color: var(--purple) }
 
 /* dashboard */
 .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px }
 .quick-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px; border-radius: 14px; text-decoration: none; color: #fff; font-size: 30px }
 .quick-btn b { font-size: 18px } .quick-btn small { font-size: 12px; opacity: .8 }
-.quick-btn.green { background: var(--green) } .quick-btn.blue { background: var(--blue) } .quick-btn.gray { background: #455a64 } .quick-btn.orange { background: var(--orange) }
+.quick-btn.green { background: var(--mc-green) } .quick-btn.blue { background: #1F5FA8 } .quick-btn.gray { background: var(--mc-deep) } .quick-btn.orange { background: var(--mc-sellfirst-fg) }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px }
 .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit }
 .stat small { color: var(--gray); font-weight: 600 } .stat b { font-size: 26px } .stat span { color: var(--gray); font-size: 13px }
-.stat.red { border-left: 5px solid var(--red) } .stat.red b { color: var(--red) }
-.stat.orange { border-left: 5px solid var(--orange) } .stat.orange b { color: var(--orange) }
+.stat.red { border-left: 5px solid var(--mc-red) } .stat.red b { color: var(--mc-expired-fg) }
+.stat.orange { border-left: 5px solid var(--mc-marigold) } .stat.orange b { color: var(--mc-sellfirst-fg) }
 .stat.yellow { border-left: 5px solid var(--yellow) } .stat.yellow b { color: var(--yellow) }
 .stat.blue { border-left: 5px solid var(--blue) } .stat.blue b { color: var(--blue) }
 .bars { display: flex; align-items: flex-end; gap: 10px; height: 160px; padding-top: 10px }
 .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100% }
-.bar div { width: 100%; background: var(--green); border-radius: 6px 6px 0 0; min-height: 2px } .bar small { margin-top: 4px; color: var(--gray) }
+.bar div { width: 100%; background: var(--mc-green); border-radius: 6px 6px 0 0; min-height: 2px } .bar small { margin-top: 4px; color: var(--gray) }
 
 /* billing */
 .billing { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; height: calc(100vh - 100px) }
@@ -114,8 +135,8 @@ kbd { font-size: 10px; background: rgba(255,255,255,.15); border-radius: 4px; pa
 .paymodes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px }
 .save-btns { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin: 10px 0 6px }
 .change { font-size: 20px; font-weight: 700; color: var(--green-d); margin: 4px 0 }
-.rx-box { border: 2px dashed var(--red); background: var(--red-l); padding: 10px; border-radius: 8px; cursor: pointer; margin-top: 4px }
-.rx-box.ok { border-color: var(--green); background: var(--green-l) }
+.rx-box { border: 2px dashed var(--mc-red); background: var(--mc-expired-bg); padding: 10px; border-radius: 8px; cursor: pointer; margin-top: 4px }
+.rx-box.ok { border-color: var(--mc-green); background: var(--mc-ok-bg) }
 .rx-upload { display: flex; gap: 12px; align-items: center; margin: 12px 0; flex-wrap: wrap }
 .billing.pos { font-size: 17px } .billing.pos .tbl td { padding: 10px 8px } .billing.pos .totals .net { font-size: 34px }
 .app.pos-full .billing { height: calc(100vh - 70px) }
@@ -136,10 +157,11 @@ kbd { font-size: 10px; background: rgba(255,255,255,.15); border-radius: 4px; pa
 .modal-body { padding: 16px; max-height: 72vh; overflow: auto } .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line) }
 .toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 200 }
 .toast { padding: 12px 16px; border-radius: 10px; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.2); max-width: 420px; font-size: 15px }
-.toast.ok { background: var(--green) } .toast.error { background: var(--red) } .toast.warn { background: var(--orange) }
+.toast.ok { background: var(--mc-green) } .toast.error { background: var(--mc-red) } .toast.warn { background: var(--mc-sellfirst-fg) }
 
 /* login */
-.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 60px; background: linear-gradient(135deg, #13372a, #128a5a); padding: 20px; flex-wrap: wrap }
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 60px; background: linear-gradient(135deg, var(--mc-deep), var(--mc-green)); padding: 20px; flex-wrap: wrap }
+.login-hero .tagline { font-size: 20px; font-weight: 600; margin-top: 14px } .login-hero .by { opacity: .8; font-size: 14px } .login-hero .hindi { opacity: .9 }
 .login-hero { color: #fff; text-align: center } .login-hero h1 { font-size: 36px; margin: 14px 0 4px } .login-hero .logo { margin: 0 auto }
 .shop-chip { background: rgba(255,255,255,.15); padding: 6px 14px; border-radius: 20px; display: inline-block }
 .login-card { background: #fff; padding: 28px; border-radius: 16px; width: 420px; max-width: 100%; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 20px 60px rgba(0,0,0,.25) }
@@ -166,10 +188,10 @@ kbd { font-size: 10px; background: rgba(255,255,255,.15); border-radius: 4px; pa
 .btn.wa { background: #25d366; border-color: #25d366; color: #fff } .btn.wa:hover { background: #1da851 }
 .wa-t { color: #128c4b !important }
 .btn.disabled { opacity: .6; pointer-events: none }
-.loyalty-box { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 8px; margin: 6px 0 }
+.loyalty-box { background: var(--mc-sellfirst-bg); border: 1px solid var(--mc-marigold); border-radius: 8px; padding: 8px; margin: 6px 0 }
 .last-bill { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px }
 .party-block { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 14px }
-.party-block.border-red { border-left: 5px solid var(--red) } .party-block.border-orange { border-left: 5px solid var(--orange) } .party-block.border-yellow { border-left: 5px solid var(--yellow) }
+.party-block.border-red { border-left: 5px solid var(--red) } .party-block.border-orange { border-left: 5px solid var(--mc-marigold) } .party-block.border-yellow { border-left: 5px solid var(--yellow) }
 .perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 }
 .perm-grid > div { display: flex; flex-direction: column; gap: 6px; background: var(--gray-l); padding: 10px; border-radius: 8px }
 .tbl-wrap { overflow-x: auto }
@@ -179,7 +201,7 @@ kbd { font-size: 10px; background: rgba(255,255,255,.15); border-radius: 4px; pa
 .hamburger { display: none; font-size: 22px; padding: 4px 10px }
 .shop-switch { font-weight: 600; max-width: 260px }
 .side-back { display: none }
-.public { min-height: 100vh; background: linear-gradient(135deg, #13372a, #128a5a); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px 12px }
+.public { min-height: 100vh; background: linear-gradient(135deg, var(--mc-deep), var(--mc-green)); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px 12px }
 .public .login-card { margin-top: 20px }
 .bill-public { background: #f5f7f9 }
 .bill-frame { width: 100%; max-width: 900px; height: 85vh; border: 1px solid var(--line); background: #fff; border-radius: 8px }

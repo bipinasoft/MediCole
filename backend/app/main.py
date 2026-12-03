@@ -19,8 +19,8 @@ from .security import SUPER_ADMIN, hash_password
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("rn")
 
-app = FastAPI(title="RN Medical Store", version="1.0.0",
-              description="Pharmacy billing, stock & expiry management with offline desktop sync")
+app = FastAPI(title="MediCole", version="1.0.0",
+              description="MediCole by Coledra Solutions – pharmacy billing, stock & expiry management with offline desktop sync")
 
 app.add_middleware(CORSMiddleware, allow_origins=settings.CORS_ORIGINS, allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])
@@ -63,7 +63,7 @@ def on_startup():
     sync.start_auto_sync()
     system.start_auto_backup()
     notify.start_scheduler()
-    log.info("RN Medical Store started in %s mode", settings.APP_MODE)
+    log.info("MediCole started in %s mode", settings.APP_MODE)
 
 
 # ---- serve the built React app (desktop + simple single-server deployments)

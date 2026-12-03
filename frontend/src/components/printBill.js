@@ -84,12 +84,12 @@ export function buildBillHTML(sale, shop, format = 'thermal', opts = {}) {
     ${shop.upi_id && (sale.net_amount - sale.paid_amount) > 0.009 ? `<div class="c">Pay by UPI: <b>${esc(shop.upi_id)}</b></div>` : ''}
     ${sale.public_url ? `<div class="c tiny">Bill online: ${esc(sale.public_url)}</div>` : ''}
     <div class="c foot">${esc(shop.bill_footer || '')}</div>
-    <div class="c tiny">Billed by ${esc(sale.user_name || '')}</div>`
+    <div class="c tiny">Billed by ${esc(sale.user_name || '')} · MediCole</div>`
 
   const a5 = format === 'a5'
   const css = thermal ? `
     @page { size: ${narrow ? '58mm' : '80mm'} auto; margin: 2mm; }
-    body { width: ${narrow ? '54mm' : '76mm'}; font-family: 'Courier New', monospace; font-size: ${narrow ? '9.5px' : '11px'}; color:#000; margin:0 }
+    body { width: ${narrow ? '54mm' : '76mm'}; font-family: 'Fira Mono', Consolas, 'Courier New', monospace; font-size: ${narrow ? '9.5px' : '11px'}; color:#000; margin:0 }
     .logo { max-width: 40mm; max-height: 18mm }
     .shop { font-size: 15px; font-weight: bold } .title{ margin-top:4px; font-weight:bold; border-top:1px dashed #000; border-bottom:1px dashed #000; padding:2px 0 }
     table { width: 100%; border-collapse: collapse } .items .h th { border-bottom: 1px dashed #000; text-align:left }
@@ -98,7 +98,7 @@ export function buildBillHTML(sale, shop, format = 'thermal', opts = {}) {
     .taxs { font-size: 10px; margin-top: 4px } .taxs .h th{ border-bottom:1px dashed #000; text-align:left }
   ` : `
     @page { size: ${a5 ? 'A5' : 'A4'}; margin: ${a5 ? '7mm' : '12mm'}; }
-    body { font-family: Arial, sans-serif; font-size: ${a5 ? '10px' : '12px'}; color:#000 }
+    body { font-family: 'Fira Sans', 'Segoe UI', Arial, sans-serif; font-size: ${a5 ? '10px' : '12px'}; color:#000 }
     .logo { max-height: 22mm; max-width: 60mm }
     .shop { font-size: 22px; font-weight: bold } .title { margin: 8px 0; font-size: 14px; font-weight: bold; letter-spacing: 2px }
     table { width: 100%; border-collapse: collapse } .meta td { padding: 2px 0 }

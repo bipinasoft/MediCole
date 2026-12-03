@@ -1,9 +1,14 @@
 {
-  "name": "RN Medical Store",
-  "short_name": "RN Medical",
+  "name": "MediCole – pharmacy billing",
+  "short_name": "MediCole",
+  "description": "Billing, stock and expiry, sorted. By Coledra Solutions.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#13372a",
-  "theme_color": "#128a5a",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "background_color": "#0B3B32",
+  "theme_color": "#0F7A54",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }

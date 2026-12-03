@@ -72,8 +72,8 @@ export default function Billing() {
     let batch = usable[0] // FEFO – earliest expiry first
     if (m.matched_batch_id) batch = usable.find(b => b.id === m.matched_batch_id) || batch
     if (gs1?.batch) batch = usable.find(b => b.batch_no?.toUpperCase() === gs1.batch.toUpperCase()) || batch
-    if (batch.expiry_status === 'EXPIRED') toast.error(`⚠ ${m.name} batch ${batch.batch_no} is EXPIRED!`)
-    else if (batch.expiry_status === 'CRITICAL') toast.warn(`${m.name} batch ${batch.batch_no} expires in ${batch.days_left} days — good to sell this first`)
+    if (batch.expiry_status === 'EXPIRED') toast.error(`${m.name} batch ${batch.batch_no} is expired. Choose another batch or remove it.`)
+    else if (batch.expiry_status === 'CRITICAL') toast.warn(`${m.name} batch ${batch.batch_no} expires in ${batch.days_left} days. Sell this batch first.`)
     setLines(ls => {
       const ex = ls.findIndex(l => l.medicine_id === m.id && l.batch_id === batch.id)
       if (ex >= 0) {
@@ -341,9 +341,9 @@ export default function Billing() {
         onSave={(p) => { update(doseFor.key, p); setDoseFor(null) }} />}
       {approval && <ApprovalModal message={approval.message} onDone={(r) => { approval.resolve(r); setApproval(null) }} />}
       {expiredAsk && (
-        <Modal title="⚠ Expired medicine" onClose={() => { expiredAsk.resolve(false); setExpiredAsk(null) }}
-          footer={<><button className="btn" onClick={() => { expiredAsk.resolve(false); setExpiredAsk(null) }}>No, go back</button>
-            <button className="btn danger" onClick={() => { expiredAsk.resolve(true); setExpiredAsk(null) }}>Bill anyway</button></>}>
+        <Modal title="Expired medicine" onClose={() => { expiredAsk.resolve(false); setExpiredAsk(null) }}
+          footer={<><button className="btn" onClick={() => { expiredAsk.resolve(false); setExpiredAsk(null) }}>Go back to the bill</button>
+            <button className="btn danger" onClick={() => { expiredAsk.resolve(true); setExpiredAsk(null) }}>Bill the expired batch</button></>}>
           <div className="alert">{expiredAsk.message}</div>
           <p>Selling expired medicine is not allowed under the Drugs & Cosmetics Act. This will be recorded in the activity log.</p>
         </Modal>

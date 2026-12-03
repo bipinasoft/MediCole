@@ -63,7 +63,7 @@ export default function Parties() {
       ) : tab === 'dues' ? (
         <table className="tbl"><thead><tr><th>Customer</th><th>Mobile</th><th className="r">Bills</th><th className="r">Due</th><th></th></tr></thead>
           <tbody>{dues.map((d, i) => <tr key={i}><td>{d.customer_name}</td><td>{d.customer_phone}</td><td className="r">{d.bills}</td><td className="r red-t"><b>{inr(d.due)}</b></td>
-            <td><button className="btn small wa" onClick={() => openWhatsApp(d.customer_phone, `Namaste ${d.customer_name || ''}, a gentle reminder from ${shop.name}: ${inr(d.due)} is pending on your account.${shop.upi_id ? ' Pay by UPI: ' + shop.upi_id : ''} Thank you!`)}>Remind</button></td></tr>)}</tbody>
+            <td><button className="btn small wa" onClick={() => openWhatsApp(d.customer_phone, `Namaste ${d.customer_name || ''}, a gentle reminder from ${shop.name}: ${inr(d.due)} is pending on your account.${shop.upi_id ? ' Pay by UPI: ' + shop.upi_id : ''} Thank you.`)}>Remind</button></td></tr>)}</tbody>
         </table>
       ) : <>
         <div className="filters"><input placeholder="Search name or phone" value={q} onChange={(e) => setQ(e.target.value)} /></div>

@@ -62,7 +62,7 @@ class Shop(SyncMixin, Base):
     pharmacist_name = Column(String(150))
     pharmacist_reg_no = Column(String(60))  # State Pharmacy Council registration
     invoice_prefix = Column(String(10), default="INV")
-    bill_footer = Column(String(400), default="Goods once sold will not be taken back without bill. Get well soon!")
+    bill_footer = Column(String(400), default="Goods once sold will not be taken back without bill. Get well soon.")
     print_format = Column(String(10), default="thermal")  # thermal (80mm) | a4
     expiry_alert_days = Column(Integer, default=90)  # "warning" window
     near_expiry_days = Column(Integer, default=30)  # "critical" window – sell first

@@ -165,7 +165,7 @@ docker compose up -d --build
 Open `http://SERVER:8000` and log in as superadmin. Put the server behind **HTTPS** (Nginx, Caddy or a cloud load balancer) before shops start using it. Desktop sync sends data to this server.
 
 ## 5. Desktop app for a shop
-1. On a Windows build PC, run **`build-desktop.bat`**. This creates `desktop\release\RN Medical Store Setup 1.0.0.exe`.
+1. On a Windows build PC, run **`build-desktop.bat`**. This creates `desktop\release\MediCole Setup 1.0.0.exe`.
 2. Install it on the shop computer.
 3. On the central web app, the Super Admin goes to **All Shops → Desktop key**. Copy the server address, shop code and sync key.
 4. When the app opens for the first time, choose **Connect to my shop** and enter those three details. This needs internet once. It downloads the shop profile, users, medicines and stock.

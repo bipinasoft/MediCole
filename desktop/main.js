@@ -1,4 +1,4 @@
-// RN Medical Store – desktop shell.
+// MediCole desktop shell (by Coledra Solutions).
 // Starts the bundled FastAPI server on 127.0.0.1 with a local SQLite database (works offline),
 // then opens the same React UI used by the web version. Sync with the central server is done
 // by the local server in the background whenever internet is available.
@@ -67,7 +67,7 @@ function startServer() {
   server.on('exit', (code) => {
     server = null
     if (!app.isQuitting) {
-      dialog.showErrorBox('RN Medical Store', `The local billing server stopped (code ${code}).\nYour saved data is safe. Please restart the application.\nLog: ${logFile}`)
+      dialog.showErrorBox('MediCole', `The local billing server stopped (code ${code}).\nYour saved data is safe. Close MediCole and open it again.\nLog: ${logFile}`)
     }
   })
 }
@@ -101,7 +101,7 @@ function callBackend(method, urlPath, body) {
 async function backupNow() {
   const stamp = new Date().toISOString().slice(0, 10)
   const { filePath, canceled } = await dialog.showSaveDialog(mainWindow, {
-    title: 'Save backup of shop data', defaultPath: `rnmedical-backup-${stamp}.db`, filters: [{ name: 'Backup', extensions: ['db'] }],
+    title: 'Save backup of shop data', defaultPath: `medicole-backup-${stamp}.db`, filters: [{ name: 'Backup', extensions: ['db'] }],
   })
   if (canceled || !filePath) return
   try {
@@ -128,7 +128,7 @@ function buildMenu() {
 
 async function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 1366, height: 820, minWidth: 1024, minHeight: 640, show: false, title: 'RN Medical Store',
+    width: 1366, height: 820, minWidth: 1024, minHeight: 640, show: false, title: 'MediCole', icon: path.join(__dirname, 'icon.png'), backgroundColor: '#0B3B32',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false },
   })
   mainWindow.loadFile(path.join(__dirname, 'splash.html'))
@@ -137,7 +137,7 @@ async function createWindow() {
     await waitForServer()
     mainWindow.loadURL(`http://127.0.0.1:${port}/`)
   } catch {
-    dialog.showErrorBox('RN Medical Store', `Could not start the local server.\nSee log: ${logFile}`)
+    dialog.showErrorBox('MediCole', `Could not start the local server.\nSee log: ${logFile}`)
   }
   // open external links in the normal browser
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {

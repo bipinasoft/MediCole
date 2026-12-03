@@ -1,5 +1,5 @@
 @echo off
-title RN Medical Store - Setup
+title MediCole - Setup
 REM Starts the backend (port 8000, auto-reload) and the React UI (port 5173), then opens the browser.
 cd /d %~dp0
 
@@ -29,13 +29,13 @@ if not exist node_modules call npm install --no-audit --no-fund
 if errorlevel 1 ( echo [ERROR] npm install failed. & popd & pause & exit /b 1 )
 popd
 
-start "RN backend (keep open)" cmd /k "cd /d %~dp0backend && .venv\Scripts\python run_server.py 8000 --reload"
-start "RN frontend (keep open)" cmd /k "cd /d %~dp0frontend && npm run dev"
+start "MediCole backend (keep open)" cmd /k "cd /d %~dp0backend && .venv\Scripts\python run_server.py 8000 --reload"
+start "MediCole frontend (keep open)" cmd /k "cd /d %~dp0frontend && npm run dev"
 echo Waiting for servers to start...
 timeout /t 8 >nul
 start http://localhost:5173
 echo.
-echo RN Medical Store is running at http://localhost:5173
+echo MediCole is running at http://localhost:5173
 echo On a phone in the same Wi-Fi: http://^<this-computer-IP^>:5173
 echo Login: superadmin / Admin@123   or   owner1 / Demo@123
 echo Close the two server windows to stop.

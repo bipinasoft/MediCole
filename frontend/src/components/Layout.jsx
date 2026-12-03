@@ -83,7 +83,7 @@ export default function Layout({ children }) {
       {menuOpen && <div className="side-back" onClick={() => setMenuOpen(false)} />}
       <aside className="side">
         <div className="brand" onClick={() => { const v = !collapsed; setCollapsed(v); localStorage.setItem('rn_menu_small', v ? '1' : '0') }}>
-          <span className="logo">✚</span>{!collapsed && <span>RN Medical</span>}
+          <img className="brand-mark" src="./brand/medicole-mark.svg" alt="MediCole" />{!collapsed && <span className="brand-name">Medi<i>Cole</i></span>}
         </div>
         <nav>
           {items.map(m => (

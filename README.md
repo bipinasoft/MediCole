@@ -79,7 +79,7 @@ The script:
 5. starts the backend on **http://localhost:8000** (it reloads by itself when the code changes);
 6. starts the frontend on **http://localhost:5173** and opens it in your browser.
 
-On Windows, keep the two black windows (**RN backend** and **RN frontend**) open. Closing them stops the app.
+On Windows, keep the two black windows (**MediCole backend** and **MediCole frontend**) open. Closing them stops the app.
 
 ### Demo logins
 | Username | Password | Role |
@@ -266,6 +266,8 @@ RN_PYTHON=../backend/.venv/bin/python npm start
 
 See [docs/FEATURES.md](docs/FEATURES.md) for the detailed feature list and design notes.
 
+**Brand:** the app uses the MediCole brand: Counter Green `#0F7A54`, Deep Green `#0B3B32` and Marigold `#F2A20C`, with Fira Sans. The expiry colours mean the same thing everywhere: Expired red, Sell first amber, Expiring soon yellow, Good mint. The design tokens are in `landing-page/assets/css/medicole.css` and at the top of `frontend/src/styles.css`. The logos are in `frontend/public/brand/`.
+
 > **GST note:** from 22 September 2025, most medicines are taxed at 5% and some life-saving drugs at nil. New medicines default to 5%. Always confirm schedules (H/H1/X) and GST rates from the pack and current notifications.
 
 ---
@@ -287,7 +289,7 @@ MediCole/
 │   ├── requirements.txt
 │   ├── run_server.py        python run_server.py [port] [--local] [--reload]
 │   └── .env.example
-├── frontend/                React + Vite UI (same build for web, mobile and desktop)
+├── frontend/                React + Vite UI (same build for web, mobile and desktop); brand logos in public/brand
 ├── desktop/                 Electron shell (local server, printing, backups)
 ├── landing-page/            MediCole marketing website and brand assets
 ├── docs/FEATURES.md         detailed features and design notes

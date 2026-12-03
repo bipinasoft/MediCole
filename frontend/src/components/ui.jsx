@@ -47,10 +47,11 @@ export function Badge({ color = 'gray', children, title }) {
 }
 
 export function ExpiryBadge({ status, days }) {
-  if (status === 'EXPIRED') return <Badge color="red">EXPIRED</Badge>
-  if (status === 'CRITICAL') return <Badge color="orange" title="Sell this batch first">⚡ {days} days left</Badge>
-  if (status === 'WARNING') return <Badge color="yellow">{days} days left</Badge>
-  return <Badge color="green">OK</Badge>
+  // MediCole expiry statuses – same meaning everywhere in the product
+  if (status === 'EXPIRED') return <Badge color="red">Expired</Badge>
+  if (status === 'CRITICAL') return <Badge color="orange" title="Sell this batch first">Sell first · {days} days</Badge>
+  if (status === 'WARNING') return <Badge color="yellow">Expiring soon · {days} days</Badge>
+  return <Badge color="green">Good</Badge>
 }
 
 export function Field({ label, children, hint, required }) {

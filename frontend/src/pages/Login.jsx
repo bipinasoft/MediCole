@@ -63,18 +63,19 @@ export default function Login() {
   return (
     <div className="login-page">
       <div className="login-hero">
-        <div className="logo big">✚</div>
-        <h1>RN Medical Store</h1>
-        <p>Billing · Stock · Expiry · Prescriptions</p>
+        <img className="login-logo" src="./brand/medicole-logo-reversed.svg" alt="MediCole" />
+        <p className="tagline">Billing, stock and expiry, sorted.</p>
+        <p className="hindi">स्कैन करें, बिल बनाएं, एक्सपायरी से बचें।</p>
+        <p className="by">by Coledra Solutions</p>
         {info?.shop_name && <p className="shop-chip">{info.shop_name}</p>}
       </div>
       {info?.needs_setup ? <DesktopSetup onDone={loadInfo} /> : (
         <form className="login-card" onSubmit={submit}>
-          <h2>Login</h2>
+          <h2>Log in</h2>
           <Field label="Username"><input autoFocus value={u} onChange={(e) => setU(e.target.value)} autoComplete="username" /></Field>
           <Field label="Password"><input type="password" value={p} onChange={(e) => setP(e.target.value)} autoComplete="current-password" /></Field>
           {err && <div className="alert">{err}</div>}
-          <button className="btn primary big" disabled={busy}>{busy ? 'Checking…' : 'Login'}</button>
+          <button className="btn primary big" disabled={busy}>{busy ? 'Checking…' : 'Log in'}</button>
           {info?.mode === 'desktop' && <p className="muted center">Works without internet. Data syncs when online.</p>}
         </form>
       )}

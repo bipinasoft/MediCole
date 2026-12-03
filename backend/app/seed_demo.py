@@ -37,12 +37,12 @@ def run():
     if db.scalar(select(Shop).where(Shop.code == "DEMO")):
         print("Demo shop already exists")
         return
-    shop = Shop(id=uid(), name="RN Medical & General Stores", code="DEMO", owner_name="R. N. Sharma",
+    shop = Shop(id=uid(), name="Shree Ganesh Medical & General Stores", code="DEMO", owner_name="R. N. Sharma",
                 address="Shop 4, Station Road", city="Pune", state="Maharashtra", state_code="27", pincode="411001",
                 phone="9876543210", gstin="27ABCDE1234F1Z5", drug_license_20="MH-PZ1-123456",
                 drug_license_21="MH-PZ1-123457", pharmacist_name="Anita Patil", pharmacist_reg_no="MSPC-45678",
                 invoice_prefix="RNM", sync_key=new_sync_key(), loyalty_enabled=True, online_orders_enabled=True,
-                upi_id="rnmedical@upi", wa_owner_phone="9876543210", plan="PRO")
+                upi_id="shreeganesh@upi", wa_owner_phone="9876543210", plan="PRO")
     db.add(shop)
     for uname, name, role in [("owner1", "R. N. Sharma", SHOP_ADMIN), ("pharma1", "Anita Patil", PHARMACIST),
                               ("cashier1", "Rahul Counter", CASHIER), ("stock1", "Suresh Stock", STOCK_KEEPER)]:
