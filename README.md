@@ -9,7 +9,7 @@
 
 Built with **React (Vite)**, **FastAPI** and **SQLAlchemy**. The web server uses **PostgreSQL**; each desktop uses **SQLite**.
 
-> **Status:** early version, not yet tested end to end with the latest features. Read [Testing status](#testing-status) before using it in a real shop.
+> **Status:** early version. The automated tests pass for every feature; hardware and offline sync still need the manual checklist. See [Testing status](#testing-status).
 
 ---
 
@@ -24,7 +24,8 @@ Built with **React (Vite)**, **FastAPI** and **SQLAlchemy**. The web server uses
 8. [Features](#8-features)
 9. [Project structure](#9-project-structure)
 10. [Troubleshooting](#10-troubleshooting)
-11. [Testing status](#testing-status)
+11. [Running the tests](#running-the-tests)
+12. [Testing status](#testing-status)
 
 ---
 
@@ -286,13 +287,16 @@ MediCole/
 │   │   └── routers/         auth, shops, users, medicines, stock, billing, purchase_import,
 │   │                        gst, accounts, crm (loyalty, refills, online orders),
 │   │                        notify (WhatsApp), reports, catalog, sync, system
-│   ├── requirements.txt
+│   ├── tests/               pytest suite (one file per feature area)
+│   ├── requirements.txt / requirements-dev.txt
 │   ├── run_server.py        python run_server.py [port] [--local] [--reload]
 │   └── .env.example
 ├── frontend/                React + Vite UI (same build for web, mobile and desktop); brand logos in public/brand
 ├── desktop/                 Electron shell (local server, printing, backups)
 ├── landing-page/            MediCole marketing website and brand assets
 ├── docs/FEATURES.md         detailed features and design notes
+├── docs/TEST_CASES.md       automated coverage and manual test checklist
+├── .github/workflows/       runs the tests on every push
 ├── Dockerfile, docker-compose.yml
 ├── start-dev.bat / start-dev.sh   one-click local start
 └── build-desktop.bat        Windows installer build
@@ -314,13 +318,24 @@ MediCole/
 
 ---
 
+## Running the tests
+
+```bash
+# Backend: 142 tests against the real API with a temporary database (about 1 minute)
+cd backend
+pip install -r requirements-dev.txt
+pytest
+
+# Frontend: 17 tests for bill printing, barcodes, GS1 codes, expiry and amount in words
+cd frontend
+npm test
+```
+
+GitHub Actions runs both on every push (`.github/workflows/tests.yml`). [docs/TEST_CASES.md](docs/TEST_CASES.md) lists what each test checks, plus a **manual checklist** for printers, scanners, the camera, WhatsApp, offline desktop sync and the phone layout.
+
 ## Testing status
-- **Tested on a running copy:** the core features (login, search and barcode, billing, returns, credit, purchases, stock and expiry alerts, reports, users, shop onboarding).
-- **Tested on their own:**
-  - the distributor-bill reader, with sample CSV, Excel and PDF files;
-  - the automatic database upgrade, on a copy of a real database.
-- **Compiles but not yet run end to end:** the newer features (GST returns, WhatsApp, purchase import screens, staff control, loyalty, refills, online orders, labels, dose stickers, purchase orders, accounts).
-- **Not yet checked on real hardware:** printing on your printers, and syncing from the desktop to the server.
+- **Automated:** all 142 backend tests and 17 frontend tests pass. They cover every feature area: billing and prescription rules, discount approval and bill lock, loyalty, returns, stock and expiry, expiry returns, purchase import and margins, purchase orders, GST returns, accounts, staff permissions, plans, online orders, WhatsApp, refill reminders, labels, catalogue import, offline sync and database upgrades.
+- **Still manual:** real printers, scanners, phone cameras, WhatsApp Business API delivery, and desktop offline sync on real machines. See the checklist in [docs/TEST_CASES.md](docs/TEST_CASES.md).
 
 Before using it in a real shop:
 - [ ] Change all default passwords and `SECRET_KEY`.

@@ -1,7 +1,7 @@
 // Builds a GST tax invoice for the shop and prints it (80mm thermal or A4).
 // The header (shop name, address, GSTIN, drug licence numbers, pharmacist) comes from the
 // shop profile, so each onboarded shop prints its own bill.
-import { amountInWords, fmtDateTime, fmtExpiry } from '../utils'
+import { amountInWords, fmtDateTime, fmtExpiry } from '../utils.js'
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const r2 = (n) => Number(n || 0).toFixed(2)

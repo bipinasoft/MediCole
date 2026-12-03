@@ -330,6 +330,8 @@ def run_due_jobs():
 
 
 def start_scheduler():
+    if os.getenv("RN_DISABLE_SCHEDULER") == "1":
+        return
     if settings.is_desktop:
         # a linked desktop leaves this to the central server
         db = SessionLocal()

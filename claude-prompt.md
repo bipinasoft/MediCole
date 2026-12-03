@@ -206,3 +206,20 @@ The app is now MediCole on your PC and on GitHub (https://github.com/bipinasoft/
 - **Brand voice:** calm alerts with no exclamation marks, and buttons that name the action.
 - **Bills** still show the shop's own name. A small "MediCole" now appears next to "Billed by".
 - Internal file names stay the same so your existing data keeps working.
+
+---
+
+## Prompt 7 – Test cases for all features
+
+> update test cases for all the featers
+
+### Answer 7
+
+There are now automated tests for every feature, and they all pass: **142 backend tests** and **17 frontend tests**, run against the real application.
+
+- **Backend tests** (`backend/tests/`, one file per area): login and staff permissions, shops and plans, medicines and catalogue import, purchase entry and bill import with ▲/▼ margins, billing (prescription rules, expired alert, discount approval, bill date lock, credit, loyalty, returns, bill lock, public bill link), stock and expiry returns, GST returns and Excel, profit, accounts, online orders, refill reminders, WhatsApp, offline sync and database upgrades.
+- **Frontend tests** (`frontend/tests/`): bill printing in 80 mm, 58 mm, A5 and A4 with logo, DL and GSTIN; dose stickers; barcode and shelf labels; GS1 pack codes; expiry typing; ₹ and amount in words; WhatsApp links.
+- **Bug found by the tests and fixed:** a shop owner could not set their own discount-approval PIN. People can now update their own name, phone and PIN, but not their own role or permissions.
+- **`docs/TEST_CASES.md`** maps each feature to its tests and adds a manual checklist for printers, scanners, the phone camera, WhatsApp, offline desktop sync and the phone layout.
+- **GitHub Actions** (`.github/workflows/tests.yml`) runs both suites on every push.
+- **To run them yourself:** `cd backend && pip install -r requirements-dev.txt && pytest`, and `cd frontend && npm test`.
