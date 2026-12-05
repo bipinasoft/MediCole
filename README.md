@@ -342,3 +342,12 @@ Before using it in a real shop:
 - [ ] Use HTTPS and take daily backups.
 - [ ] Have a CA review the GST invoice format and the return files.
 - [ ] Check the schedule and GST rate of every medicine in your master list.
+
+## Demo
+
+See `docs/DEMO-GUIDE.md` for the end-to-end demo: three pharmacies, logins and scenes. To load the same dummy data into a running server:
+
+```
+cd backend
+python scripts/demo_data.py --base http://127.0.0.1:8000 --all --db rnmedical.db
+```

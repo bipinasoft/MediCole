@@ -4,6 +4,8 @@
 @font-face { font-family: "Fira Sans"; font-weight: 600; font-display: swap; src: url("./assets/fonts/FiraSans-SemiBold.ttf") format("truetype"); }
 @font-face { font-family: "Fira Sans"; font-weight: 700; font-display: swap; src: url("./assets/fonts/FiraSans-Bold.ttf") format("truetype"); }
 @font-face { font-family: "Fira Sans"; font-weight: 800; font-display: swap; src: url("./assets/fonts/FiraSans-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url("./assets/fonts/Mukta-Regular.ttf") format("truetype"); unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap; src: url("./assets/fonts/Mukta-SemiBold.ttf") format("truetype"); unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+200C-200D, U+25CC; }
 :root {
   /* MediCole palette */
   --mc-green: #0F7A54; --mc-green-hover: #0C6646; --mc-deep: #0B3B32; --mc-mint: #DDF3E8; --mc-mint-soft: #EEF8F2;

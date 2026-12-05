@@ -223,3 +223,37 @@ There are now automated tests for every feature, and they all pass: **142 backen
 - **`docs/TEST_CASES.md`** maps each feature to its tests and adds a manual checklist for printers, scanners, the phone camera, WhatsApp, offline desktop sync and the phone layout.
 - **GitHub Actions** (`.github/workflows/tests.yml`) runs both suites on every push.
 - **To run them yourself:** `cd backend && pip install -r requirements-dev.txt && pytest`, and `cd frontend && npm test`.
+
+---
+
+## Prompt 8 – End-to-end demo video
+
+> Run this application and show me demo end to end and show me a productive demo by adding few dummy content and show me admin super admin and pharmacy onboarding from 2-3 different pharma vendor and then show me how it work for a Pharmacy shop. If possible create a demo video and record the demo and save in this folder. This should be very detailed.
+
+### Answer 8
+
+A **10½-minute demo video**, `demo/MediCole-demo.mp4`, was recorded from the real running application. It has captions on every step and uses dummy data only.
+
+- **Three pharmacies.** The Super Admin already has Arogya Pharmacy (Bengaluru, Basic) and Care Plus Chemists (New Delhi, Free), and onboards **Shree Ganesh Medical & General Stores** (Pune, Pro) on camera.
+- **Shop setup.**
+  - Logo, UPI, loyalty, online orders and WhatsApp.
+  - Staff with tick-box permissions and the owner's approval PIN.
+  - The ready medicine list.
+- **Purchases.** Distributor bills are uploaded from CSV, with ▲/▼ margin against the last purchase.
+- **After one week of sales:**
+  - dashboard, batch stock and shortage;
+  - near-expiry list by party → expiry return with debit note on WhatsApp;
+  - purchase orders and barcode labels.
+- **Counter billing.**
+  - Pharmacist: scanning, salt search, loose tablets, a Schedule H bill with doctor and prescription scan, dose, loyalty points, UPI, 80 mm GST bill, bill on WhatsApp, dose sticker.
+  - Counter operator: blocked from Rx medicines; a 20% discount is approved by the owner's PIN.
+- **Online order.** A customer orders from her phone, and the owner turns the order into a bill.
+- **Accounts and GST.** GSTR-1 with Excel for the CA, GSTR-3B, 2B, profit, H1 register, activity report, day book, expenses, refill reminders, udhaar.
+- **Many shops.** Each shop sees only its own data, plan limits apply, and the Super Admin can see every shop. Billing also works on a phone.
+- **Files with the video:** `demo/DEMO-GUIDE.md` (logins, scenes, how to reproduce), `demo/screenshots/`, `demo/GSTR1-demo.xlsx`, `demo/demo-files/`.
+- **Load the same data yourself:** `backend/scripts/demo_data.py --all`.
+- **Bugs found while making the demo, all fixed:**
+  - the owner could not save their own profile or PIN;
+  - the Reports screen went blank when switching to Profit or Activity;
+  - refill reminders said "1 days".
+  - Hindi text now uses the bundled Mukta font.

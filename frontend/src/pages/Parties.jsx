@@ -53,7 +53,7 @@ export default function Parties() {
         <table className="tbl"><thead><tr><th>Customer</th><th>Medicine</th><th>Last bought</th><th>Due</th><th></th></tr></thead>
           <tbody>{refills.map((r, i) => <tr key={i} className={r.days_left < 0 ? 'row-orange' : ''}>
             <td>{r.customer_name}<div className="small">{r.customer_phone}</div></td><td>{r.medicine_name}</td><td>{fmtDate(r.last_date)} ({r.refill_days} days)</td>
-            <td>{r.days_left < 0 ? <b className="red-t">{-r.days_left} days overdue</b> : r.days_left === 0 ? <b>Today</b> : `in ${r.days_left} days`}</td>
+            <td>{r.days_left < 0 ? <b className="red-t">{-r.days_left} day{r.days_left === -1 ? '' : 's'} overdue</b> : r.days_left === 0 ? <b>Today</b> : `in ${r.days_left} day${r.days_left === 1 ? '' : 's'}`}</td>
             <td><button className="btn small wa" onClick={() => openWhatsApp(r.customer_phone, `Namaste ${r.customer_name || ''}, your medicine ${r.medicine_name} from ${shop.name} may be finishing ${r.days_left <= 0 ? 'now' : 'in ' + r.days_left + ' days'}. Reply to this message and we will keep it ready for you.${shop.phone ? ' Call: ' + shop.phone : ''}`)}>Remind</button></td></tr>)}</tbody>
         </table>{refills.length === 0 && <p className="muted">No refills due.</p>}
       </>) : tab === 'loyalty' ? (

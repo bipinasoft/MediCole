@@ -102,3 +102,10 @@ def test_user_can_set_own_pin_but_not_own_permissions(shop):
     assert shop.owner.put(f"/api/users/{me['id']}", {"custom_permissions": ["billing"]}).status_code == 403
     cashier_id = shop.cashier.ok("get", "/api/auth/me")["user"]["id"]
     assert shop.cashier.put(f"/api/users/{cashier_id}", {"max_discount_pct": 100}).status_code == 403
+
+
+def test_owner_saves_own_profile_with_role_default_flag(shop):
+    """Regression: the Staff screen sends use_role_defaults=true when an owner edits himself to set a PIN."""
+    me = shop.owner.ok("get", "/api/auth/me")["user"]
+    shop.owner.ok("put", f"/api/users/{me['id']}", {"full_name": "Owner One", "approval_pin": "2580", "use_role_defaults": True,
+                                                   "role": "SHOP_ADMIN", "is_active": True})

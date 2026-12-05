@@ -123,9 +123,17 @@ def update_user(user_id: str, data: UserIn, ctx: Ctx = Depends(require(P_USERS))
     is_self = user.id == ctx.user.id
     if is_self and not ctx.is_super:
         # anyone may update their own name, phone and approval PIN – never their own role or permissions
-        if data.role and data.role != user.role or data.custom_permissions is not None or data.use_role_defaults \
-                or data.max_discount_pct is not None or data.extra_shop_ids is not None or data.is_active is False:
+        current_perms = sorted(json.loads(user.custom_permissions)) if user.custom_permissions else None
+        changes_role = bool(data.role and data.role != user.role)
+        changes_perms = (data.custom_permissions is not None and sorted(set(data.custom_permissions)) != (current_perms or sorted(user_permissions(user)))) \
+            or (data.use_role_defaults and current_perms is not None)
+        changes_limit = data.max_discount_pct is not None and data.max_discount_pct != user.max_discount_pct
+        if changes_role or changes_perms or changes_limit or data.extra_shop_ids is not None or data.is_active is False:
             raise HTTPException(403, "You cannot change your own role or permissions")
+        # nothing to change there – make sure the no-op values are not applied below
+        data.custom_permissions = None
+        data.use_role_defaults = None
+        data.max_discount_pct = None
     elif not ctx.is_super:
         if user.shop_id != ctx.shop_id or user.role not in CAN_CREATE.get(ctx.user.role, set()):
             raise HTTPException(403, "You cannot edit this user")

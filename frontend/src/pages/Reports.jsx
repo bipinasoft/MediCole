@@ -40,24 +40,31 @@ export default function Reports() {
   const [rep, setRep] = useState('sales')
   const [from, setFrom] = useState(daysAgoISO(6))
   const [to, setTo] = useState(todayISO())
-  const [data, setData] = useState(null)
+  const [rawData, setData] = useState(null)
   const R = REPORTS.find(r => r.key === rep)
   const [actFilter, setActFilter] = useState('')
 
   useEffect(() => {
     setData(null)
-    api.get(R.url + (R.noDates ? '' : qs({ date_from: from, date_to: to }))).then(setData).catch(() => setData({ rows: [] }))
+    let alive = true
+    const forRep = rep
+    api.get(R.url + (R.noDates ? '' : qs({ date_from: from, date_to: to })))
+      .then(d => { if (alive) setData({ __rep: forRep, d }) })
+      .catch(() => { if (alive) setData({ __rep: forRep, d: forRep === 'audit' ? [] : { rows: [], items: [] } }) })
+    return () => { alive = false }
   }, [rep, from, to]) // eslint-disable-line
 
+  // only draw data that belongs to the selected report (avoids a crash while the next report loads)
+  const data = rawData && rawData.__rep === rep ? rawData.d : null
   let cols = [], rows = []
   if (data) {
     if (rep === 'sales') { rows = data.rows; cols = [{ key: 'date', label: 'Date' }, { key: 'bills', label: 'Bills' }, { key: 'gross', label: 'MRP value', money: 1 }, { key: 'discount', label: 'Discount', money: 1 }, { key: 'taxable', label: 'Taxable', money: 1 }, { key: 'gst', label: 'GST', money: 1 }, { key: 'net', label: 'Net sale', money: 1 }, { key: 'returns', label: 'Returns', money: 1 }, { key: 'cash', label: 'Cash', money: 1 }, { key: 'upi', label: 'UPI', money: 1 }, { key: 'card', label: 'Card', money: 1 }, { key: 'credit_due', label: 'Credit', money: 1 }] }
     if (rep === 'gst') { rows = data.by_rate; cols = [{ key: 'gst_rate', label: 'GST %' }, { key: 'taxable', label: 'Taxable value', money: 1 }, { key: 'cgst', label: 'CGST', money: 1 }, { key: 'sgst', label: 'SGST', money: 1 }, { key: 'total_tax', label: 'Total tax', money: 1 }] }
     if (['h1', 'x', 'rx'].includes(rep)) { rows = data.rows; cols = REG_COLS }
     if (rep === 'top') { rows = data.rows; cols = [{ key: 'medicine_name', label: 'Medicine' }, { key: 'qty', label: 'Qty sold' }, { key: 'amount', label: 'Amount', money: 1 }] }
-    if (rep === 'profit') { rows = [...data.rows, ...(data.items?.length ? [{ date: '— Item-wise —' }] : []), ...data.items.map(i => ({ date: i.medicine_name, sale: i.sale, cost: i.cost, profit: i.profit, margin_pct: i.margin_pct, units: i.units }))]; cols = [{ key: 'date', label: 'Date / Medicine' }, { key: 'sale', label: 'Sale (excl. GST)', money: 1 }, { key: 'cost', label: 'Cost', money: 1 }, { key: 'profit', label: 'Profit', money: 1 }, { key: 'margin_pct', label: 'Margin %' }] }
+    if (rep === 'profit') { rows = [...(data.rows || []), ...(data.items?.length ? [{ date: '— Item-wise —' }] : []), ...(data.items || []).map(i => ({ date: i.medicine_name, sale: i.sale, cost: i.cost, profit: i.profit, margin_pct: i.margin_pct, units: i.units }))]; cols = [{ key: 'date', label: 'Date / Medicine' }, { key: 'sale', label: 'Sale (excl. GST)', money: 1 }, { key: 'cost', label: 'Cost', money: 1 }, { key: 'profit', label: 'Profit', money: 1 }, { key: 'margin_pct', label: 'Margin %' }] }
     if (rep === 'valuation') { rows = data.items; cols = [{ key: 'medicine_name', label: 'Medicine' }, { key: 'manufacturer', label: 'Company' }, { key: 'stock_display', label: 'Stock' }, { key: 'value_cost', label: 'Value at cost', money: 1 }, { key: 'value_mrp', label: 'Value at MRP', money: 1 }] }
-    if (rep === 'audit') { rows = data.filter(a => !actFilter || (a.action || '').includes(actFilter)); cols = [{ key: 'created_at', label: 'Time', dt: 1 }, { key: 'user_name', label: 'User' }, { key: 'action', label: 'Action' }, { key: 'details', label: 'Details' }] }
+    if (rep === 'audit') { rows = (Array.isArray(data) ? data : []).filter(a => !actFilter || (a.action || '').includes(actFilter)); cols = [{ key: 'created_at', label: 'Time', dt: 1 }, { key: 'user_name', label: 'User' }, { key: 'action', label: 'Action' }, { key: 'details', label: 'Details' }] }
   }
 
   const esc = (v) => String(v ?? '').replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]))

@@ -13,7 +13,7 @@ const GROUPS = [
 ]
 
 export default function Users() {
-  const { isSuper, shop } = useAuth()
+  const { isSuper, shop, user: me } = useAuth()
   const toast = useToast()
   const [users, setUsers] = useState([])
   const [roles, setRoles] = useState([])
@@ -32,9 +32,14 @@ export default function Users() {
       const body = { ...edit }
       if (!body.password) delete body.password
       if (!body.approval_pin) delete body.approval_pin
-      if (edit._custom) body.custom_permissions = edit._perms
-      else body.use_role_defaults = true
-      body.max_discount_pct = edit.max_discount_pct === '' || edit.max_discount_pct === null || edit.max_discount_pct === undefined ? null : +edit.max_discount_pct
+      const isSelf = edit.id && edit.id === me?.id
+      if (!isSelf) {
+        if (edit._custom) body.custom_permissions = edit._perms
+        else body.use_role_defaults = true
+        body.max_discount_pct = edit.max_discount_pct === '' || edit.max_discount_pct === null || edit.max_discount_pct === undefined ? null : +edit.max_discount_pct
+      } else {
+        delete body.max_discount_pct; delete body.extra_shop_ids; delete body.role; delete body.is_active
+      }
       ;['_custom', '_perms', 'effective_permissions', 'role_label', 'shop_name', 'has_custom_permissions', 'has_pin'].forEach(k => delete body[k])
       edit.id ? await api.put(`/api/users/${edit.id}`, body) : await api.post('/api/users', body)
       toast.ok('Staff saved'); setEdit(null); load()
